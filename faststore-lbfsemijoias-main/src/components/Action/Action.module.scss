@@ -1,0 +1,60 @@
+.action {
+  background-color: #000;
+  border-radius: var(--fs-radius-rounded);
+  color: #fff;
+  cursor: pointer;
+  display: inline-block;
+  font-family: var(--fs-text-face-title);
+  font-size: var(--fs-text-size-2);
+  font-weight: var(--fs-text-weight-medium);
+  line-height: 1.15;
+  padding: 0.625rem 2.5rem;
+  text-decoration: none;
+  transition: background-color var(--fs-standard-transition),
+    border-color var(--fs-standard-transition),
+    color var(--fs-standard-transition);
+  &:disabled {
+    opacity: 30%;
+  }
+}
+
+.neutralDark {
+  background-color: #000;
+  color: #fff;
+}
+
+.neutralLight {
+  background-color: transparent;
+  border: 1px solid #000;
+  color: #000;
+}
+
+.naked {
+  background-color: #fff;
+  color: #000;
+}
+
+.important {
+  background-color: #000;
+  color: #fff;
+  font-weight: var(--fs-text-weight-semibold);
+  text-transform: uppercase;
+}
+
+.myScoreOrange {
+  background-color: #000;
+  color: #000;
+}
+
+.myScoreBlue {
+  background-color: #000;
+  color: #fff;
+}
+
+.small {
+  padding: 0.375rem 1.75rem;
+}
+
+.large {
+  padding: 1rem 3rem;
+}

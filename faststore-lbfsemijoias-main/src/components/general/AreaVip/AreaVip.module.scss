@@ -1,0 +1,36 @@
+.breadcrumb {
+  margin: 8px auto 12px;
+
+  ol {
+    list-style: none;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    flex-wrap: wrap;
+  }
+
+  a,
+  span {
+    font-family: "Montserrat", sans-serif;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: #857874;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .divider {
+    color: #615756;
+    margin: 0 2px;
+  }
+
+  .current span {
+    color: #615756;
+    font-weight: 500;
+  }
+}

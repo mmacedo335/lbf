@@ -1,0 +1,13 @@
+.bestInterest {
+  [data-fs-best-interest] {
+    color: var(--BrandColors-200, var(--BrandColors-200, #6f6e68));
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+
+    [data-fs-best-interest-value] {
+      color: var(--Ttulos, var(--BrandColors-200, #222));
+    }
+  }
+}

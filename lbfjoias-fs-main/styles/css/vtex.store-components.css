@@ -1,0 +1,13 @@
+.sizeDesktop {
+  padding: 0;
+}
+
+.logoImage {
+  max-width: 110px;
+}
+
+@media (min-width: 1024px) {
+  .logoImage {
+    max-width: 133px;
+  }
+}

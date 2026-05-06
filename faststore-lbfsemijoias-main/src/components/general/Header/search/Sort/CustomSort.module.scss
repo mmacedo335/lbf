@@ -1,0 +1,176 @@
+.sortContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 200px;
+
+  &.minimal {
+    min-width: 150px;
+
+    .label {
+      font-size: 12px;
+      font-weight: 500;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  &.custom {
+    min-width: 250px;
+
+    .label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 4px;
+    }
+  }
+
+  &.default {
+    .label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #000;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  }
+}
+
+.label {
+  display: block;
+  margin-bottom: 4px;
+  font-family: "Montserrat", sans-serif;
+}
+
+.selectField {
+  :global {
+    select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      background-color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      color: #333;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px;
+      padding-right: 40px;
+
+      &:hover {
+        border-color: #d0d0d0;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      &:focus {
+        outline: none;
+        border-color: #007bff;
+        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+      }
+
+      &:active {
+        border-color: #0056b3;
+      }
+    }
+  }
+
+  &.minimal {
+    :global {
+      select {
+        padding: 8px 12px;
+        font-size: 12px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        background-size: 12px;
+        padding-right: 30px;
+      }
+    }
+  }
+
+  &.custom {
+    :global {
+      select {
+        padding: 16px 20px;
+        font-size: 16px;
+        border: 3px solid #f0f0f0;
+        border-radius: 12px;
+        background-color: #fafafa;
+        font-weight: 600;
+        background-size: 20px;
+        padding-right: 50px;
+
+        &:hover {
+          border-color: #007bff;
+          background-color: #fff;
+          transform: translateY(-1px);
+          box-shadow: 0 4px 12px rgba(0, 123, 255, 0.15);
+        }
+      }
+    }
+  }
+}
+
+// Responsividade
+@media (max-width: 768px) {
+  .sortContainer {
+    min-width: 100%;
+
+    &.minimal {
+      min-width: 120px;
+    }
+
+    &.custom {
+      min-width: 200px;
+    }
+  }
+
+  .selectField {
+    :global {
+      select {
+        font-size: 13px;
+        padding: 10px 14px;
+        padding-right: 35px;
+      }
+    }
+
+    &.minimal {
+      :global {
+        select {
+          font-size: 11px;
+          padding: 6px 10px;
+          padding-right: 25px;
+        }
+      }
+    }
+
+    &.custom {
+      :global {
+        select {
+          font-size: 14px;
+          padding: 12px 16px;
+          padding-right: 40px;
+        }
+      }
+    }
+  }
+}
+
+// Estados especiais
+.sortContainer {
+  &.minimal .selectField:global(select:focus) {
+    border-color: #666;
+    box-shadow: 0 0 0 2px rgba(102, 102, 102, 0.1);
+  }
+
+  &.custom .selectField:global(select:focus) {
+    border-color: #007bff;
+    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.2);
+  }
+}

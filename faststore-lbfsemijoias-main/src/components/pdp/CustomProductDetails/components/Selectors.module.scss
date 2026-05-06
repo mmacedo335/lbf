@@ -1,0 +1,19 @@
+.measureButton {
+  margin-top: 5px;
+
+  button {
+    color: #222;
+    font-family: "Montserrat";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+    text-decoration-line: underline;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  @media screen and (max-width: 1025px) {
+    display: none;
+  }
+}

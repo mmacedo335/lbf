@@ -1,0 +1,2447 @@
+[
+  {
+    "name": "BusinessCtas",
+    "schema": {
+      "title": "Business CTAs",
+      "description": "CTA cards for starting a business / restocking / VIP area",
+      "type": "object",
+      "properties": {
+        "ariaLabel": {
+          "title": "ARIA label",
+          "type": "string",
+          "default": "Ações para o negócio"
+        },
+        "cards": {
+          "title": "Cards",
+          "type": "array",
+          "items": {
+            "title": "Card",
+            "type": "object",
+            "properties": {
+              "title": { "title": "Title", "type": "string" },
+              "button": { "title": "Button text", "type": "string" },
+              "link": { "title": "URL", "type": "string" }
+            }
+          },
+          "default": [
+            {
+              "title": "DESEJA COMEÇAR SEU NEGÓCIO?",
+              "button": "CADASTRE-SE E COMPRE",
+              "link": "/"
+            },
+            {
+              "title": "JÁ EMPREENDE COM A LBF?",
+              "button": "REABASTEÇA SUA VITRINE",
+              "link": "/"
+            },
+            {
+              "title": "QUER VENDER AINDA MAIS?",
+              "button": "ACESSE A ÁREA VIP",
+              "link": "/"
+            }
+          ]
+        },
+        "prefetch": {
+          "title": "Next.js prefetch",
+          "type": "boolean",
+          "default": false
+        },
+        "columns": {
+          "title": "Columns (desktop)",
+          "type": "integer",
+          "default": 3
+        }
+      }
+    }
+  },
+  {
+    "name": "ShelfGrid",
+    "schema": {
+      "title": "Shelf Grid (no carousel)",
+      "type": "object",
+      "description": "Grid de produtos sem carrossel. 5 colunas desktop (20 itens) e 2 colunas mobile (12 itens).",
+      "properties": {
+        "showInDesktop": {
+          "title": "Mostrar no desktop",
+          "type": "boolean",
+          "default": true
+        },
+        "showInMobile": {
+          "title": "Mostrar no mobile",
+          "type": "boolean",
+          "default": true
+        },
+        "order": {
+          "title": "Ordenação",
+          "type": "string",
+          "enumNames": [
+            "Discount Desc",
+            "Name Asc",
+            "Name Desc",
+            "Orders Desc",
+            "Price Asc",
+            "Price Desc",
+            "Release Desc",
+            "Score Desc"
+          ],
+          "enum": [
+            "discount_desc",
+            "name_asc",
+            "name_desc",
+            "orders_desc",
+            "price_asc",
+            "price_desc",
+            "release_desc",
+            "score_desc"
+          ],
+          "default": "score_desc"
+        },
+        "collection": {
+          "title": "Collection",
+          "type": "string",
+          "default": "196"
+        },
+        "desktopCount": {
+          "title": "Qtd desktop",
+          "type": "integer",
+          "default": 20
+        },
+        "mobileCount": {
+          "title": "Qtd mobile",
+          "type": "integer",
+          "default": 12
+        },
+        "options": {
+          "title": "Opções do Grid",
+          "type": "object",
+          "properties": {
+            "itemsPerPage": {
+              "title": "Colunas",
+              "type": "object",
+              "properties": {
+                "desktop": {
+                  "title": "Desktop",
+                  "type": "integer",
+                  "default": 5
+                },
+                "mobile": { "title": "Mobile", "type": "integer", "default": 2 }
+              }
+            },
+            "minHeight": {
+              "title": "Altura mínima",
+              "type": "integer",
+              "default": 280
+            },
+            "aspectRatio": {
+              "title": "Proporção da imagem (W/H)",
+              "type": "object",
+              "properties": {
+                "desktop": {
+                  "title": "Desktop",
+                  "type": "number",
+                  "default": 1
+                },
+                "mobile": { "title": "Mobile", "type": "number", "default": 1 }
+              }
+            },
+            "gap": {
+              "title": "Espaçamento",
+              "type": "object",
+              "properties": {
+                "desktop": {
+                  "title": "Desktop (px)",
+                  "type": "integer",
+                  "default": 24
+                },
+                "mobile": {
+                  "title": "Mobile (px)",
+                  "type": "integer",
+                  "default": 8
+                }
+              }
+            }
+          }
+        },
+        "seelAllButton":{
+          "title":"Botão Ver Todos",
+          "type":"object",
+          "properties":{
+            "buttonLink":{
+              "type":"string",
+              "title":"Link do botão"
+            },
+            "buttonText":{
+              "type":"string",
+              "title":"Texto do botão"
+            },
+            "shouldRender":{
+              "type":"boolean",
+              "title":"Mostrar botão?",
+              "default":true
+            }
+          }
+        },
+        "vipAreaButton":{
+          "title":"Botão Área Vip",
+          "type":"object",
+          "properties":{
+            "buttonLink":{
+              "type":"string",
+              "title":"Link do botão"
+            },
+            "buttonText":{
+              "type":"string",
+              "title":"Texto do botão"
+            },
+            "shouldRender":{
+              "type":"boolean",
+              "title":"Mostrar botão?",
+              "default":true
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Spacer",
+    "schema": {
+      "title": "Spacer",
+      "description": "Spacer used to add space between sections",
+      "type": "object",
+      "properties": {
+        "heightDesktop": {
+          "title": "Height Desktop",
+          "type": "integer",
+          "default": 10,
+          "description": "Height in pixels"
+        },
+        "heightMobile": {
+          "title": "Height Mobile",
+          "type": "integer",
+          "default": 10,
+          "description": "Height in pixels"
+        }
+      }
+    }
+  },
+  {
+    "name": "RichText",
+    "schema": {
+      "title": "Rich text",
+      "description": "Rich text section",
+      "type": "object",
+      "required": [],
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string",
+          "widget": {
+            "ui:widget": "draftjs-rich-text"
+          }
+        },
+        "backgroundColor": {
+          "title": "Choose the background color",
+          "type": "string",
+          "default": "transparent",
+          "enumNames": ["transparent", "white", "lightGrey"],
+          "enum": ["transparent", "white", "lightGrey"]
+        },
+        "font": {
+          "title": "Font",
+          "type": "string"
+        },
+        "textColor": {
+          "title": "Text color",
+          "type": "string"
+        },
+        "textAlignment": {
+          "title": "Text Alignment",
+          "description": "Text Alignment Options",
+          "type": "object",
+          "required": [],
+          "properties": {
+            "sort": {
+              "title": "Chose text alignment",
+              "type": "string",
+              "default": "center",
+              "enumNames": [
+                "Start",
+                "Left",
+                "Right",
+                "Center",
+                "Justify",
+                "Match Parent"
+              ],
+              "enum": [
+                "start",
+                "left",
+                "right",
+                "center",
+                "justify",
+                "match-parent"
+              ]
+            }
+          }
+        },
+        "hasLine": {
+          "title": "Has line running through text",
+          "type": "boolean",
+          "default": false
+        },
+        "linkSeeAll": {
+          "title": "Link Ver Todos",
+          "description": "Link Ver Todos da Prateleira",
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "ImageCarousel",
+    "schema": {
+      "title": "Image Carousel",
+      "type": "object",
+      "description": "Image Carousel",
+      "properties": {
+        "arrows": {
+          "title": "Show arrows",
+          "type": "boolean",
+          "default": false
+        },
+        "autoPlay": {
+          "title": "Auto play in miliseconds",
+          "type": "integer",
+          "default": 0
+        },
+        "stopAutoplayOnClick": {
+          "title": "Stop autoplay on click",
+          "type": "boolean",
+          "default": true
+        },
+        "imagesDesktop": {
+          "title": "Images Desktop",
+          "type": "array",
+          "items": {
+            "title": "Image",
+            "type": "object",
+            "properties": {
+              "src": {
+                "title": "Image",
+                "type": "string",
+                "widget": {
+                  "ui:widget": "media-gallery"
+                }
+              },
+              "alt": {
+                "title": "Alt",
+                "type": "string"
+              },
+              "url": {
+                "title": "URL",
+                "type": "string"
+              }
+            }
+          }
+        },
+        "imagesMobile": {
+          "title": "Images Mobile",
+          "type": "array",
+          "items": {
+            "title": "Image",
+            "type": "object",
+            "properties": {
+              "src": {
+                "title": "Image",
+                "type": "string",
+                "widget": {
+                  "ui:widget": "media-gallery"
+                }
+              },
+              "alt": {
+                "title": "Alt",
+                "type": "string"
+              },
+              "url": {
+                "title": "URL",
+                "type": "string"
+              }
+            }
+          }
+        },
+        "showInDesktop": {
+          "title": "Show in desktop",
+          "type": "boolean",
+          "default": true
+        },
+        "showInMobile": {
+          "title": "Show in mobile",
+          "type": "boolean",
+          "default": true
+        },
+        "dots": {
+          "title": "Show dots",
+          "type": "boolean",
+          "default": true
+        },
+        "options": {
+          "title": "Options",
+          "type": "object",
+          "properties": {
+            "loop": {
+              "title": "Loop",
+              "type": "boolean",
+              "default": true
+            },
+            "itemsPerPage": {
+              "title": "Items per page",
+              "type": "integer",
+              "default": 1
+            },
+            "minHeight": {
+              "title": "Min height",
+              "type": "integer",
+              "default": 200
+            },
+            "aspectRatio": {
+              "title": "Image Aspect ratio",
+              "type": "object",
+              "properties": {
+                "desktop": {
+                  "title": "Desktop",
+                  "type": "number",
+                  "default": 2.737,
+                  "description": "Width / Height"
+                },
+                "mobile": {
+                  "title": "Mobile",
+                  "type": "number",
+                  "default": 0.8125,
+                  "description": "Width / Height"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Shelf",
+    "schema": {
+      "title": "Shelf",
+      "type": "object",
+      "description": "Shelf",
+      "properties": {
+        "headerTitle": {
+          "title": "Header Title",
+          "type": "string",
+          "default": ""
+        },
+        "headerDescriptionHtml": {
+          "title": "Header Description (HTML)",
+          "type": "string",
+          "widget": { "ui:widget": "textarea" },
+          "default": ""
+        },
+        "tabs": {
+          "title": "Tabs",
+          "type": "array",
+          "default": [],
+          "items": {
+            "title": "Tab",
+            "type": "object",
+            "properties": {
+              "label": {
+                "title": "Label",
+                "type": "string"
+              },
+              "collection": {
+                "title": "Collection ID",
+                "type": "string"
+              },
+              "descriptionHtml": {
+                "title": "Description (HTML) for this tab",
+                "type": "string",
+                "widget": { "ui:widget": "textarea" }
+              }
+            },
+            "required": ["label", "collection"]
+          }
+        },
+        "arrows": {
+          "title": "Show arrows",
+          "type": "string",
+          "enumNames": ["Desktop Only", "Mobile Only", "Visible", "Hidden"],
+          "enum": ["desktopOnly", "mobileOnly", "visible", "hidden"],
+          "default": "mobileOnly"
+        },
+        "autoPlay": {
+          "title": "Auto play in miliseconds",
+          "type": "integer",
+          "default": 0
+        },
+        "stopAutoplayOnClick": {
+          "title": "Stop autoplay on click",
+          "type": "boolean",
+          "default": true
+        },
+        "showInDesktop": {
+          "title": "Show in desktop",
+          "type": "boolean",
+          "default": true
+        },
+        "showInMobile": {
+          "title": "Show in mobile",
+          "type": "boolean",
+          "default": true
+        },
+        "dots": {
+          "title": "Show dots",
+          "type": "string",
+          "enumNames": ["Desktop Only", "Mobile Only", "Visible", "Hidden"],
+          "enum": ["desktopOnly", "mobileOnly", "visible", "hidden"],
+          "default": "visible"
+        },
+        "order": {
+          "title": "Order",
+          "type": "string",
+          "enumNames": [
+            "Discount Desc",
+            "Name Asc",
+            "Name Desc",
+            "Orders Desc",
+            "Price Asc",
+            "Price Desc",
+            "Release Desc",
+            "Score Desc"
+          ],
+          "enum": [
+            "discount_desc",
+            "name_asc",
+            "name_desc",
+            "orders_desc",
+            "price_asc",
+            "price_desc",
+            "release_desc",
+            "score_desc"
+          ],
+          "default": "score_desc"
+        },
+        "options": {
+          "title": "Options",
+          "type": "object",
+          "properties": {
+            "loop": { "title": "Loop", "type": "boolean", "default": true },
+            "itemsPerPage": {
+              "title": "Items per page",
+              "type": "object",
+              "properties": {
+                "desktop": {
+                  "title": "Desktop",
+                  "type": "integer",
+                  "default": 5
+                },
+                "mobile": { "title": "Mobile", "type": "integer", "default": 2 }
+              }
+            },
+            "minHeight": {
+              "title": "Min height",
+              "type": "integer",
+              "default": 280
+            },
+            "aspectRatio": {
+              "title": "Image Aspect ratio",
+              "type": "object",
+              "properties": {
+                "desktop": {
+                  "title": "Desktop",
+                  "type": "number",
+                  "default": 2.737,
+                  "description": "Width / Height"
+                },
+                "mobile": {
+                  "title": "Mobile",
+                  "type": "number",
+                  "default": 0.8125,
+                  "description": "Width / Height"
+                }
+              }
+            },
+            "slidesToScroll": {
+              "title": "Slides to scroll",
+              "type": "string",
+              "enumNames": ["Auto", "1", "2", "3", "4"],
+              "enum": ["auto", "1", "2", "3", "4"],
+              "default": "auto"
+            },
+            "gap": {
+              "title": "Gap",
+              "type": "object",
+              "properties": {
+                "desktop": {
+                  "title": "Desktop",
+                  "type": "integer",
+                  "default": 45
+                },
+                "mobile": { "title": "Mobile", "type": "integer", "default": 8 }
+              }
+            }
+          }
+        },
+        "collection": {
+          "title": "Fallback Collection (when tabs are empty)",
+          "type": "string",
+          "default": "196"
+        },
+        "countdownTextShelf": {
+          "title": "Textos do Contador na Prateleira",
+          "type": "object",
+          "properties": {
+            "textOne": {
+              "title": "Texto 1",
+              "type": "string",
+              "default": "Essa oferta"
+            },
+            "textTwo": {
+              "title": "Texto 2",
+              "type": "string",
+              "default": "termina em:"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "FaqItens",
+    "schema": {
+      "title": "FAQ",
+      "type": "object",
+      "description": "Accordion de dúvidas (100% largura).",
+      "properties": {
+        "title": {
+          "title": "Título",
+          "type": "string",
+          "default": "FAQ - GARANTIA E REPARO"
+        },
+        "items": {
+          "title": "Itens",
+          "type": "array",
+          "default": [],
+          "items": {
+            "title": "FAQ Item",
+            "type": "object",
+            "properties": {
+              "question": {
+                "title": "Pergunta",
+                "type": "string"
+              },
+              "answerHtml": {
+                "title": "Resposta (HTML permitido)",
+                "type": "string",
+                "widget": { "ui:widget": "textarea" }
+              }
+            },
+            "required": ["question", "answerHtml"]
+          }
+        },
+         "colors":{
+                "title":"Cores de fonte/fundo das perguntas e respostas",
+                "type":"object",
+                "properties":{
+                  "background":{
+                    "title":"Cor de fundo",
+                    "type":"string"
+                  },
+                  "textColor":{
+                    "title":"Cor do texto",
+                    "type":"string"
+                  }
+                }
+              }
+      }
+    }
+  },
+  {
+    "name": "Banner",
+    "schema": {
+      "title": "Banner",
+      "type": "object",
+      "description": "Banner",
+      "properties": {
+        "desktop": {
+          "title": "Desktop",
+          "type": "object",
+          "properties": {
+            "src": {
+              "title": "Image",
+              "type": "string",
+              "widget": {
+                "ui:widget": "media-gallery"
+              }
+            },
+            "alt": {
+              "title": "Alt",
+              "type": "string"
+            },
+            "url": {
+              "title": "URL",
+              "type": "string"
+            },
+            "width": {
+              "title": "Width",
+              "type": "integer"
+            },
+            "height": {
+              "title": "Height",
+              "type": "integer"
+            },
+            "zoomOnHover": {
+              "title": "Zoom on hover",
+              "type": "boolean",
+              "default": false
+            },
+            "text": {
+              "title": "Text",
+              "type": "string"
+            }
+          }
+        },
+        "mobile": {
+          "title": "Mobile",
+          "type": "object",
+          "properties": {
+            "src": {
+              "title": "Image",
+              "type": "string",
+              "widget": {
+                "ui:widget": "media-gallery"
+              }
+            },
+            "alt": {
+              "title": "Alt",
+              "type": "string"
+            },
+            "url": {
+              "title": "URL",
+              "type": "string"
+            },
+            "width": {
+              "title": "Width",
+              "type": "integer"
+            },
+            "height": {
+              "title": "Height",
+              "type": "integer"
+            },
+            "zoomOnHover": {
+              "title": "Zoom on hover",
+              "type": "boolean",
+              "default": false
+            },
+            "text": {
+              "title": "Text",
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "TextSeoSearch",
+    "schema": {
+      "title": "Text SEO (PLP/Search)",
+      "type": "object",
+      "description": "Text block with READ MORE/READ LESS",
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string",
+          "default": "COLEÇÃO LBF"
+        },
+        "description": {
+          "title": "Description (HTML ou text)",
+          "type": "string",
+          "widget": { "ui:widget": "textarea" },
+          "description": "Accepts <p>, <strong>, <br />. Line breaks will be converted to <br />."
+        },
+        "maxHeight": {
+          "title": "Collapsed height (px)",
+          "type": "integer",
+          "default": 154
+        }
+      }
+    }
+  },
+  {
+    "name": "TextSeoSimple",
+    "schema": {
+      "title": "Text SEO Simple",
+      "type": "object",
+      "description": "Text block without READ MORE/READ LESS - accepts HTML tags",
+      "properties": {
+        "contentText": {
+          "title": "Content (HTML)",
+          "type": "string",
+          "widget": { "ui:widget": "textarea" },
+          "description": "Accepts <h1>, <h2>, <h3>, <h4>, <h5>, <h6>, <p>, <strong>, <em>, <br />, <ul>, <ol>, <li>, <a>. Full HTML content."
+        },
+        "youtubeUrl": {
+          "title": "YouTube Video URL (Optional)",
+          "type": "string",
+          "description": "YouTube URL to display video alongside text. Example: https://youtube.com/shorts/cTNQMubr3SA?feature=share"
+        }
+      }
+    }
+  },
+  {
+    "name": "Header",
+    "schema": {
+      "title": "Header",
+      "description": "Store Header (TopBar, menu, links)",
+      "type": "object",
+      "properties": {
+        "skipLazyLoadingSection": {
+          "title": "Render without JS (disable lazy loading)",
+          "type": "boolean",
+          "default": true,
+          "description": "Ensures the Header is rendered in the initial HTML, even when JavaScript is disabled."
+        },
+        "nav": {
+          "title": "Menu",
+          "type": "array",
+          "items": {
+            "title": "Menu Item",
+            "type": "object",
+            "properties": {
+              "label": { "title": "Label", "type": "string" },
+              "bold": {
+                "title": "Bold",
+                "type": "boolean",
+                "default": false
+              },
+              "link": { "title": "Href", "type": "string" },
+              "submenu": {
+                "title": "Submenu",
+                "type": "array",
+                "items": {
+                  "title": "Link do submenu",
+                  "type": "object",
+                  "properties": {
+                    "label": { "title": "Text", "type": "string" },
+                    "href": { "title": "Href", "type": "string" },
+                    "color": {
+                      "title": "Text Color (optional)",
+                      "type": "string"
+                    },
+                    "weight": {
+                      "title": "Weight (optional)",
+                      "type": "integer"
+                    },
+                    "style": {
+                      "title": "Style",
+                      "type": "string",
+                      "enum": ["normal", "italic", "underline"],
+                      "default": "normal"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": [
+            {
+              "label": "EMPREENDA",
+              "bold": true,
+              "submenu": [
+                {
+                  "label": "Quero Empreender",
+                  "href": "/",
+                  "color": "#615756",
+                  "weight": 700
+                },
+                { "label": "Sobre a LBF", "href": "/" },
+                { "label": "Nossas Lojas", "href": "/" },
+                {
+                  "label": "Fale com uma Consultora",
+                  "href": "/",
+                  "style": "italic"
+                },
+                {
+                  "label": "Área VIP",
+                  "href": "/",
+                  "color": "#615756",
+                  "weight": 700
+                }
+              ]
+            },
+            { "label": "LANÇAMENTOS", "bold": true },
+            { "label": "ANÉIS" },
+            { "label": "COLARES" },
+            { "label": "BRINCOS" },
+            { "label": "PULSEIRAS" },
+            { "label": "CONJUNTOS" },
+            { "label": "ACESSÓRIOS" },
+            {
+              "label": "OUTLET",
+              "bold": true,
+              "submenu": [
+                { "label": "Anéis", "href": "/" },
+                { "label": "Colares", "href": "/" },
+                { "label": "Brincos", "href": "/" },
+                { "label": "Pulseiras", "href": "/" },
+                { "label": "Conjuntos", "href": "/" },
+                { "label": "Acessórios", "href": "/" },
+                {
+                  "label": "Ver todos",
+                  "href": "/outlet",
+                  "style": "underline",
+                  "weight": 600
+                }
+              ]
+            },
+            { "label": "SALE", "bold": true }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "Newsletter",
+    "schema": {
+      "title": "Newsletter",
+      "type": "object",
+      "description": "Newsletter Bloco",
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string",
+          "default": "FIQUE POR DENTRO"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string",
+          "default": "RECEBA NOVIDADES E PROMOÇÕES POR E-MAIL"
+        },
+        "successMessage": {
+          "title": "Success Message",
+          "type": "string",
+          "default": "Obrigado por se inscrever na nossa newsletter"
+        },
+        "alreadySubscribedMessage": {
+          "title": "Already Subscribed Message",
+          "type": "string",
+          "default": "Você já está cadastrado!"
+        },
+        "errorMessage": {
+          "title": "Error Message",
+          "type": "string",
+          "default": "Ocorreu um erro com sua solicitação"
+        },
+        "invalidEmailMessage": {
+          "title": "Invalid Email Message",
+          "type": "string",
+          "default": "E-mail inválido"
+        },
+        "backgroundColor": {
+          "title": "Background Color",
+          "type": "string",
+          "default": "#C1B1A2",
+          "description": "Cor de fundo (hex, rgb, etc.)"
+        },
+        "titleColor": {
+          "title": "Title Color",
+          "type": "string",
+          "default": "#615756"
+        },
+        "descriptionColor": {
+          "title": "Description Color",
+          "type": "string",
+          "default": "#615756"
+        },
+        "inputColor": {
+          "title": "Input Letter Color",
+          "type": "string",
+          "default": "#857874"
+        },
+        "sendColor": {
+          "title": "Send Color",
+          "type": "string",
+          "default": "#615756"
+        },
+        "placeholderText": {
+          "title": "Placeholder (E-mail)",
+          "type": "string",
+          "default": "E-mail"
+        },
+        "placeholderNameText": {
+          "title": "Placeholder (Nome)",
+          "type": "string",
+          "default": "Nome"
+        }
+      }
+    }
+  },
+  {
+    "name": "Footer",
+    "schema": {
+      "title": "Footer",
+      "type": "object",
+      "description": "Footer Bloco",
+      "properties": {
+        "social": {
+          "title": "Social",
+          "type": "array",
+          "items": {
+            "title": "Social Icon",
+            "type": "object",
+            "properties": {
+              "alt": { "title": "Alt", "type": "string" },
+              "image": {
+                "title": "Image",
+                "type": "string",
+                "widget": { "ui:widget": "media-gallery" }
+              },
+              "link": { "title": "Link", "type": "string" }
+            }
+          },
+          "default": [
+            {
+              "alt": "Facebook",
+              "image": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-logo-footer-face-v2.svg",
+              "link": "https://www.facebook.com/lbfjoiasoficial"
+            },
+            {
+              "alt": "Instagram",
+              "image": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-logo-footer-insta-v2.svg",
+              "link": "https://www.instagram.com/lbfjoiasoficial"
+            },
+            {
+              "alt": "Pinterest",
+              "image": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-logo-footer-pinterest-v2.svg",
+              "link": "https://br.pinterest.com/lbfjoiasoficial_/"
+            }
+          ]
+        },
+        "payment": {
+          "title": "Payment",
+          "type": "array",
+          "items": {
+            "title": "Payment Icon",
+            "type": "object",
+            "properties": {
+              "alt": { "title": "Alt", "type": "string" },
+              "image": {
+                "title": "Image",
+                "type": "string",
+                "widget": { "ui:widget": "media-gallery" }
+              },
+              "width": { "title": "Width", "type": "number" },
+              "height": { "title": "Height", "type": "number" }
+            }
+          },
+          "default": [
+            {
+              "alt": "Mastercard",
+              "image": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-footer-payments-mastercard.svg",
+              "width": 28,
+              "height": 20
+            },
+            {
+              "alt": "Visa",
+              "image": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-footer-payments-visa.svg",
+              "width": 36,
+              "height": 12
+            },
+            {
+              "alt": "American Express",
+              "image": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-footer-payments-american.svg",
+              "width": 21,
+              "height": 16
+            },
+            {
+              "alt": "Elo",
+              "image": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-footer-payments-elo.svg",
+              "width": 17,
+              "height": 17
+            },
+            {
+              "alt": "Pix",
+              "image": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-footer-payments-pix.svg",
+              "width": 18.5,
+              "height": 18.5
+            }
+          ]
+        },
+        "security": {
+          "title": "Security Badges",
+          "type": "array",
+          "items": {
+            "title": "Security Badge",
+            "type": "object",
+
+            "properties": {
+              "alt": { "title": "Alt", "type": "string" },
+              "image": {
+                "title": "Image",
+                "type": "string",
+                "widget": { "ui:widget": "media-gallery" }
+              },
+              "width": { "title": "Width", "type": "number" },
+              "height": { "title": "Height", "type": "number" },
+              "link": { "title": "Link", "type": "string" }
+            }
+          },
+          "default": [
+            {
+              "alt": "Encrypts",
+              "image": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-footer-logo-encrypts.svg",
+              "width": 49,
+              "height": 41,
+              "link": "https://letsencrypt.org/"
+            },
+            {
+              "alt": "Site Seguro",
+              "image": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-footer-logo-site-seguro.svg",
+              "width": 69,
+              "height": 32,
+              "link": "/"
+            }
+          ]
+        },
+        "columns": {
+          "title": "Columns",
+          "type": "array",
+          "items": {
+            "title": "Column",
+            "type": "object",
+            "properties": {
+              "title": { "title": "Title", "type": "string" },
+              "links": {
+                "title": "Links",
+                "type": "array",
+                "items": {
+                  "title": "Link",
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "title": "Text (HTML permitido)",
+                      "type": "string",
+                      "widget": { "ui:widget": "draftjs-rich-text" }
+                    },
+                    "href": { "title": "Href", "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "default": [
+            {
+              "title": "INSTITUCIONAL",
+              "links": [
+                { "href": "/institucional/quem-somos", "text": "Quem Somos" },
+                {
+                  "href": "/institucional/duvidas-frequentes",
+                  "text": "Dúvidas Frequentes"
+                }
+              ]
+            },
+            {
+              "title": "INFORMAÇÕES",
+              "links": [
+                {
+                  "href": "/institucional/politica-de-privacidade",
+                  "text": "Política de Privacidade"
+                },
+                {
+                  "href": "/institucional/politica-de-entrega",
+                  "text": "Política de Entrega"
+                },
+                {
+                  "href": "/institucional/trocas-e-devolucoes",
+                  "text": "Trocas e Devoluções"
+                },
+                { "href": "/nossas-lojas", "text": "Nossas Lojas" },
+                { "href": "/", "text": "Ouvidoria" }
+              ]
+            },
+            {
+              "title": "ATENDIMENTO",
+              "links": [
+                { "href": "", "text": "Segunda à Sexta das 8:00 às 18:00" },
+                { "href": "tel:11956524483", "text": "(11) 95652-4483" },
+                {
+                  "href": "mailto:ecommerce@lbfjoias.com.br",
+                  "text": "ecommerce@lbfjoias.com.br"
+                }
+              ]
+            },
+            {
+              "title": "NOSSOS SHOWROOMS",
+              "links": [
+                {
+                  "href": "",
+                  "text": "<strong>São Paulo</strong> - Rua Frei Caneca, 558\n5º andar - Conjunto 502 - Consolação\n(11) 2339-2559"
+                },
+                {
+                  "href": "",
+                  "text": "<strong>Limeira</strong> - Av. Mal. Artur da Costa e Silva, 1275\nSalas 19 e 20 - Jardim Gloria - Mercado da Semijoia\n(19) 99850-2526"
+                },
+                {
+                  "href": "",
+                  "text": "<strong>Showroom Online</strong>\n(11) 96409-9880"
+                }
+              ]
+            }
+          ]
+        },
+        "texts": {
+          "title": "Bottom Texts",
+          "type": "array",
+          "items": { "title": "Text", "type": "string" },
+          "default": [
+            "L Moraes Bijuterias e Acessórios LTDA - Todos os direitos reservados | CNPJ: 29.288.224/0001-22 | Rua Frei Caneca, 558 | Consolação | São Paulo | SP"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "ProductDescription",
+    "schema": {
+      "title": "ProductDescription",
+      "type": "object",
+      "description": "Product Description",
+      "properties": {
+        "productDescriptions": {
+          "title": "Product Descriptions",
+          "type": "array",
+          "items": {
+            "title": "Product Description",
+            "type": "object",
+            "properties": {
+              "productId": {
+                "title": "ID do sku",
+                "type": "string"
+              },
+              "firstDescription": {
+                "title": "Conteúdo da descrição",
+                "type": "object",
+                "properties": {
+                  "image": {
+                    "title": "Image",
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "title": "URL",
+                        "type": "string"
+                      },
+                      "alt": {
+                        "title": "Alt",
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "video": {
+                    "title": "Video",
+                    "type": "string"
+                  }
+                }
+              },
+              "secondDescription": {
+                "title": "Conteúdo de Características",
+                "type": "object",
+                "properties": {
+                  "image": {
+                    "title": "Image",
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "title": "URL",
+                        "type": "string"
+                      },
+                      "alt": {
+                        "title": "Alt",
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "video": {
+                    "title": "Video",
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "open": {
+          "title": "Open",
+          "type": "boolean",
+          "default": true
+        }
+      }
+    }
+  },
+  {
+    "name": "CustomProductGallery",
+    "schema": {
+      "title": "CustomProductGallery",
+      "type": "object",
+      "description": "Custom Product Gallery",
+      "properties": {
+        "titleSeo": {
+          "title": "Titulo SEO",
+          "type": "string",
+          "default": "123"
+        },
+        "countdownTextCategory": {
+          "title": "Textos do Contador nas Prateleiras das páginas de categorias",
+          "type": "object",
+          "properties": {
+            "textOne": {
+              "title": "Texto 1",
+              "type": "string",
+              "default": "Essa oferta"
+            },
+            "textTwo": {
+              "title": "Texto 2",
+              "type": "string",
+              "default": "termina em:"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "CustomProductDetails",
+    "schema": {
+      "title": "Product Details Custom",
+      "type": "object",
+      "description": "Display Product Details Section",
+      "properties": {
+        "productTitle": {
+          "title": "Product Title",
+          "type": "object",
+          "properties": {
+            "discountBadge": {
+              "title": "Discount Badge",
+              "type": "object",
+              "properties": {
+                "showDiscountBadge": {
+                  "title": "Show Discount Badge?",
+                  "type": "boolean",
+                  "default": false
+                },
+                "size": {
+                  "title": "Size",
+                  "type": "string",
+                  "enumNames": ["Big", "Small"],
+                  "enum": ["big", "small"]
+                }
+              }
+            },
+            "refNumber": {
+              "title": "Show Reference Number?",
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "buyButton": {
+          "title": "Buy Button",
+          "type": "object",
+          "properties": {
+            "icon": {
+              "title": "Icon",
+              "type": "object",
+              "properties": {
+                "icon": {
+                  "title": "Icon",
+                  "type": "string",
+                  "enumNames": ["Shopping Cart"],
+                  "enum": ["ShoppingCart"]
+                },
+                "alt": {
+                  "type": "string",
+                  "title": "Alternative Label",
+                  "default": "Shopping Cart"
+                }
+              }
+            }
+          }
+        },
+        "notAvailableButton": {
+          "title": "Not Available Button",
+          "description": "Shown when a SKU is not available",
+          "type": "object",
+          "properties": {
+            "title": {
+              "title": "Title",
+              "type": "string",
+              "default": "Not Available"
+            }
+          }
+        },
+        "shippingSimulator": {
+          "title": "Shipping Simulation",
+          "type": "object",
+          "properties": {
+            "title": {
+              "title": "Title",
+              "type": "string",
+              "default": "Shipping"
+            },
+            "inputLabel": {
+              "title": "Input Label",
+              "type": "string",
+              "default": "Postal Code"
+            },
+            "link": {
+              "title": "Postal Code Discovery",
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "Link Text",
+                  "type": "string",
+                  "default": "I don't know my Postal Code"
+                },
+                "to": {
+                  "title": "URL",
+                  "type": "string"
+                }
+              }
+            },
+            "shippingOptionsTableTitle": {
+              "title": "Shipping Options Table Header",
+              "type": "string"
+            }
+          }
+        },
+        "countdownTextPdp": {
+          "title": "Textos do Contador na PDP",
+          "type": "object",
+          "properties": {
+            "textOne": {
+              "title": "Texto 1",
+              "type": "string",
+              "default": "Oferta por"
+            },
+            "textTwo": {
+              "title": "Texto 2",
+              "type": "string",
+              "default": "Tempo Limitado!"
+            }
+          }
+        },
+        "upsellProduct": {
+          "title": "Componente Upsell",
+          "type": "object",
+          "properties": {
+            "title": {
+              "title": "Título do Upsell",
+              "type": "string",
+              "default": "Ou adquira este produto + um complemento especial:"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "HeroTiles",
+    "schema": {
+      "title": "Hero Tiles",
+      "description": "Cards grandes com fundo de imagem, título e CTA",
+      "type": "object",
+      "properties": {
+        "ariaLabel": {
+          "title": "ARIA label",
+          "type": "string",
+          "default": "Destaques LBF"
+        },
+        "tiles": {
+          "title": "Tiles",
+          "type": "array",
+          "items": {
+            "title": "Tile",
+            "type": "object",
+            "properties": {
+              "title": { "title": "Título", "type": "string" },
+              "button": { "title": "Texto do botão", "type": "string" },
+              "href": { "title": "URL", "type": "string" },
+              "bg": {
+                "title": "Imagem de fundo",
+                "type": "string",
+                "widget": { "ui:widget": "media-gallery" }
+              }
+            }
+          },
+          "default": [
+            {
+              "title": "Invista no seu sonho. Empreenda com a LBF",
+              "button": "SAIBA COMO",
+              "href": "/",
+              "bg": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-hero-tiles-mock-01.png"
+            },
+            {
+              "title": "Descubra a beleza das joias LBF de perto",
+              "button": "VISITE-NOS",
+              "href": "/",
+              "bg": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-hero-tiles-mock-02.png"
+            },
+            {
+              "title": "A LBF faz parte de muitas jornadas, conheça algumas delas",
+              "button": "DEPOIMENTOS",
+              "href": "/",
+              "bg": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-hero-tiles-mock-03.png"
+            }
+          ]
+        },
+        "loop": {
+          "title": "Loop (mobile)",
+          "type": "boolean",
+          "default": false
+        },
+        "dragFree": {
+          "title": "Arrastar livre (mobile)",
+          "type": "boolean",
+          "default": false
+        },
+        "showDotsOnMobile": {
+          "title": "Exibir dots no mobile",
+          "type": "boolean",
+          "default": true
+        },
+        "prefetch": {
+          "title": "Next.js prefetch",
+          "type": "boolean",
+          "default": false
+        }
+      }
+    }
+  },
+  {
+    "name": "PartnershipCall",
+    "schema": {
+      "title": "Partnership Call",
+      "description": "Bloco com imagem responsiva, título e CTA",
+      "type": "object",
+      "properties": {
+        "titleHtml": {
+          "title": "Título",
+          "type": "string",
+          "default": "Uma <strong>parceria duradoura</strong> começa com uma boa conversa.",
+          "widget": { "ui:widget": "draftjs-rich-text" }
+        },
+        "desktopImage": {
+          "title": "Imagem Desktop",
+          "type": "string",
+          "widget": { "ui:widget": "media-gallery" },
+          "default": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-partnership-call-mock-01.png"
+        },
+        "mobileImage": {
+          "title": "Imagem Mobile",
+          "type": "string",
+          "widget": { "ui:widget": "media-gallery" },
+          "default": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-partnership-call-mobile.png"
+        },
+        "alt": {
+          "title": "Alt da imagem",
+          "type": "string",
+          "default": "Parceria LBF"
+        },
+        "buttonLabel": {
+          "title": "Texto do botão",
+          "type": "string",
+          "default": "FALE COM UMA CONSULTORA AGORA"
+        },
+        "buttonHref": {
+          "title": "URL do botão",
+          "type": "string",
+          "default": "/"
+        },
+        "prefetch": {
+          "title": "Next.js prefetch",
+          "type": "boolean",
+          "default": false
+        },
+        "ariaLabel": {
+          "title": "ARIA label",
+          "type": "string",
+          "default": "Chamada para parceria"
+        },
+        "color":{
+          "title":"Cor de fonte/Borda",
+          "description":"Valor pode ser Hexadecimal(EX:#FFF) ou texto direto (EX: white)",
+          "type":"string",
+          "default":"#FFF"
+        },
+          "buttonBackgroundColor":{
+          "title":"Cor de fundo do botão",
+          "description":"Valor pode ser Hexadecimal(EX:#FFF) ou texto direto (EX: white)",
+          "type":"string",
+          "default":"transparent"
+        }
+      }
+    }
+  },
+  {
+    "name": "TextPartner",
+    "schema": {
+      "title": "Text + Partnership Call",
+      "description": "Bloco que combina texto SEO com chamada para parceria",
+      "type": "object",
+      "properties": {
+        "contentText": {
+          "title": "Conteúdo do texto (HTML)",
+          "type": "string",
+          "widget": { "ui:widget": "textarea" },
+          "description": "Aceita <h1>, <h2>, <h3>, <h4>, <h5>, <h6>, <p>, <strong>, <em>, <br />, <ul>, <ol>, <li>, <a>. Conteúdo HTML completo."
+        },
+        "background": {
+          "title": "Cor de fundo",
+          "type": "string",
+          "default": "transparent",
+          "description": "Cor de fundo da seção (hex, rgb, etc.)"
+        },
+        "partnershipProps": {
+          "title": "Configurações do Partnership Call",
+          "type": "object",
+          "properties": {
+            "titleHtml": {
+              "title": "Título",
+              "type": "string",
+              "default": "Uma <strong>parceria duradoura</strong> começa com uma boa conversa.",
+              "widget": { "ui:widget": "draftjs-rich-text" }
+            },
+            "desktopImage": {
+              "title": "Imagem Desktop",
+              "type": "string",
+              "widget": { "ui:widget": "media-gallery" },
+              "default": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-partnership-call-mock-01.png"
+            },
+            "mobileImage": {
+              "title": "Imagem Mobile",
+              "type": "string",
+              "widget": { "ui:widget": "media-gallery" },
+              "default": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-partnership-call-mobile.png"
+            },
+            "alt": {
+              "title": "Alt da imagem",
+              "type": "string",
+              "default": "Parceria LBF"
+            },
+            "buttonLabel": {
+              "title": "Texto do botão",
+              "type": "string",
+              "default": "FALE COM UMA CONSULTORA AGORA"
+            },
+            "buttonHref": {
+              "title": "URL do botão",
+              "type": "string",
+              "default": "/"
+            },
+            "prefetch": {
+              "title": "Next.js prefetch",
+              "type": "boolean",
+              "default": false
+            },
+            "ariaLabel": {
+              "title": "ARIA label",
+              "type": "string",
+              "default": "Chamada para parceria"
+            },
+            "color":{
+          "title":"Cor de fonte/Borda",
+          "description":"Valor pode ser Hexadecimal(EX:#FFF) ou texto direto (EX: white)",
+          "type":"string",
+          "default":"#FFF"
+        },
+            "buttonBackgroundColor":{
+          "title":"Cor de fundo do botão",
+          "description":"Valor pode ser Hexadecimal(EX:#FFF) ou texto direto (EX: white)",
+          "type":"string",
+          "default":"transparent"
+        }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "PopupModal",
+    "schema": {
+      "title": "Popup Modal",
+      "description": "Popup com imagem",
+      "type": "object",
+      "properties": {
+        "open": { "title": "Abrir popup", "type": "boolean", "default": true },
+        "closeOnOverlayClick": {
+          "title": "Fechar ao clicar no overlay",
+          "type": "boolean",
+          "default": true
+        },
+        "ariaLabel": {
+          "title": "ARIA label",
+          "type": "string",
+          "default": "Popup"
+        },
+
+        "overlayColor": {
+          "title": "Cor do overlay",
+          "type": "string",
+          "default": "rgba(42, 37, 37, 0.6)"
+        },
+
+        "width": { "title": "Largura (px)", "type": "integer", "default": 509 },
+        "height": { "title": "Altura (px)", "type": "integer", "default": 637 },
+        "borderColor": {
+          "title": "Cor da borda",
+          "type": "string",
+          "default": "#FFFFFF"
+        },
+        "borderWidth": {
+          "title": "Espessura da borda (px)",
+          "type": "integer",
+          "default": 1
+        },
+        "borderRadius": {
+          "title": "Raio da borda (px)",
+          "type": "integer",
+          "default": 16
+        },
+        "backgroundColor": {
+          "title": "Cor do fundo do card",
+          "type": "string",
+          "default": "#FFFFFF"
+        },
+
+        "imageSrc": {
+          "title": "Imagem",
+          "type": "string",
+          "widget": { "ui:widget": "media-gallery" }
+        },
+        "imageAlt": {
+          "title": "Alt da imagem",
+          "type": "string",
+          "default": "Popup"
+        },
+        "imageHref": { "title": "Link da imagem (opcional)", "type": "string" },
+        "imageTargetBlank": {
+          "title": "Abrir link em nova aba",
+          "type": "boolean",
+          "default": false
+        },
+
+        "closeSize": {
+          "title": "Tamanho do botão fechar (px)",
+          "type": "integer",
+          "default": 28
+        },
+        "closeGap": {
+          "title": "Gap externo do botão fechar (px)",
+          "type": "integer",
+          "default": 10
+        },
+        "closeLabel": {
+          "title": "Aria-label do fechar",
+          "type": "string",
+          "default": "Fechar popup"
+        }
+      }
+    }
+  },
+  {
+    "name": "VipBreadcrumb",
+    "schema": {
+      "title": "VIP Breadcrumb + Title",
+      "type": "object",
+      "description": "Breadcrumb for VIP Area with title",
+      "properties": {
+        "showHome": {
+          "title": "Show Home",
+          "type": "boolean",
+          "default": true
+        },
+        "homeLabel": {
+          "title": "Home - Label",
+          "type": "string",
+          "default": "Home"
+        },
+        "homeHref": {
+          "title": "Home - Href",
+          "type": "string",
+          "default": "/"
+        },
+        "baseLabel": {
+          "title": "Base - Label",
+          "type": "string",
+          "default": "Área VIP"
+        },
+        "baseHref": {
+          "title": "Base - Href",
+          "type": "string",
+          "default": "/area-vip"
+        },
+        "extraCrumb": {
+          "title": "Extra level (optional)",
+          "type": "object",
+          "properties": {
+            "label": { "title": "Label", "type": "string" },
+            "href": { "title": "Href", "type": "string" }
+          }
+        },
+        "title": {
+          "title": "Title (H2)",
+          "type": "string",
+          "default": "Área VIP"
+        },
+        "divider": {
+          "title": "Separator",
+          "type": "string",
+          "default": ">"
+        }
+      }
+    }
+  },
+  {
+    "name": "BreadcrumbPage",
+    "schema": {
+      "title": "Breadcrumb Page",
+      "type": "object",
+      "description": "Breadcrumb page",
+      "properties": {
+        "showHome": {
+          "title": "Show Home",
+          "type": "boolean",
+          "default": true
+        },
+        "homeLabel": {
+          "title": "Home - Label",
+          "type": "string",
+          "default": "Home"
+        },
+        "homeHref": {
+          "title": "Home - Href",
+          "type": "string"
+        },
+        "baseLabel": {
+          "title": "Base - Label",
+          "type": "string"
+        },
+        "baseHref": {
+          "title": "Base - Href",
+          "type": "string"
+        },
+        "extraCrumb": {
+          "title": "Extra level (optional)",
+          "type": "object",
+          "properties": {
+            "label": { "title": "Label", "type": "string" },
+            "href": { "title": "Href", "type": "string" }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "VipCollectionsShowcase",
+    "schema": {
+      "title": "VIP – Intro + Filtro Ano + Slider",
+      "type": "object",
+      "description": "Intro, seletor de ano e slider de coleções para a Área VIP",
+      "properties": {
+        "descriptionHtml": {
+          "title": "Descrição (HTML)",
+          "type": "string",
+          "widget": { "ui:widget": "draftjs-rich-text" },
+          "default": "Aqui você encontra fotos em alta resolução, vídeos e catálogos digitais prontos para baixar e aplicar como quiser. Um espaço criado para você, cliente cadastrada, ter sempre em mãos materiais que valorizam o seu negócio.<br /><strong>Baixe, compartilhe e leve a LBF para inspirar ainda mais a sua marca.</strong>"
+        },
+        "sectionTitle": {
+          "title": "Título (acima do select)",
+          "type": "string",
+          "default": "CONHEÇA NOSSAS COLEÇÕES"
+        },
+        "yearOptions": {
+          "title": "Anos do Select",
+          "type": "array",
+          "items": { "title": "Ano", "type": "string" },
+          "default": ["2025", "2024", "2023"]
+        },
+        "tiles": {
+          "title": "Cards",
+          "type": "array",
+          "items": {
+            "title": "Card",
+            "type": "object",
+            "properties": {
+              "title": { "title": "Título", "type": "string" },
+              "button": {
+                "title": "Texto do botão",
+                "type": "string",
+                "default": "VER COLEÇÃO"
+              },
+              "href": {
+                "title": "URL (ex.: /area-vip/alto-inverno-25)",
+                "type": "string"
+              },
+              "image": {
+                "title": "Imagem",
+                "type": "string",
+                "widget": { "ui:widget": "media-gallery" }
+              }
+            }
+          }
+        },
+        "loop": {
+          "title": "Loop (mobile)",
+          "type": "boolean",
+          "default": false
+        },
+        "dragFree": {
+          "title": "Arrastar livre (mobile)",
+          "type": "boolean",
+          "default": false
+        },
+        "showDotsOnMobile": {
+          "title": "Exibir dots no mobile",
+          "type": "boolean",
+          "default": true
+        },
+        "prefetch": {
+          "title": "Next.js prefetch nos links",
+          "type": "boolean",
+          "default": false
+        }
+      }
+    }
+  },
+  {
+    "name": "VipCollectionDetail",
+    "schema": {
+      "title": "VIP - Collection Detail",
+      "type": "object",
+      "description": "Página de detalhe da coleção da Área VIP",
+      "properties": {
+        "vipTitle": {
+          "title": "Título VIP (topo)",
+          "type": "string",
+          "default": "ÁREA VIP LBF"
+        },
+        "monthLabel": { "title": "Mês (ex: JULHO 2025)", "type": "string" },
+        "collectionTitle": {
+          "title": "Título da coleção (ex: ALTO INVERNO 25)",
+          "type": "string"
+        },
+        "descriptionTitle": {
+          "title": "Título da descrição",
+          "type": "string",
+          "default": "Saiba mais sobre a Coleção"
+        },
+        "descriptionHtml": {
+          "title": "Descrição (HTML)",
+          "type": "string",
+          "widget": { "ui:widget": "textarea" }
+        },
+        "downloadAllHref": {
+          "title": "Link - Baixar todas as imagens da coleção",
+          "type": "string"
+        },
+        "downloadCatalogHref": {
+          "title": "Link - Baixar catálogo (PDF)",
+          "type": "string",
+          "widget": { "ui:widget": "media-gallery" }
+        },
+        "groups": {
+          "title": "Grupos (MODELO / AMBIENTADAS / FUNDO BRANCO)",
+          "type": "array",
+          "default": [],
+          "items": {
+            "title": "Grupo",
+            "type": "object",
+            "properties": {
+              "title": {
+                "title": "Título do grupo",
+                "type": "string",
+                "default": "MODELO"
+              },
+              "downloadHref": {
+                "title": "Link - Baixar todas (grupo)",
+                "type": "string"
+              },
+              "viewMoreHref": { "title": "Link - Ver mais", "type": "string" },
+              "images": {
+                "title": "Imagens",
+                "type": "array",
+                "default": [],
+                "items": {
+                  "title": "Imagem",
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "title": "Arquivo (media-gallery)",
+                      "type": "string",
+                      "widget": { "ui:widget": "media-gallery" }
+                    },
+                    "alt": { "title": "Alt", "type": "string" },
+                    "title": {
+                      "title": "Título da imagem (modal)",
+                      "type": "string"
+                    },
+                    "skuCode": {
+                      "title": "Código do produto (ex.: AN09010008)",
+                      "type": "string"
+                    },
+                    "variant": {
+                      "title": "Variação/Fundo (ex.: FUNDO BRANCO)",
+                      "type": "string"
+                    },
+                    "typeLabel": {
+                      "title": "Tipo (se diferente do título do grupo)",
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "VipTabsAndLanding",
+    "schema": {
+      "title": "VIP – Tabs + Empreenda Landing",
+      "type": "object",
+      "description": "Tabs estáticas + bloco 1366x726 com formulário + seção 'Empreenda no seu tempo' + '3 passos'",
+      "properties": {
+        "tabs": {
+          "title": "Tabs",
+          "type": "array",
+          "items": {
+            "title": "Tab",
+            "type": "object",
+            "properties": {
+              "label": { "title": "Label", "type": "string" },
+              "href": { "title": "URL (opcional)", "type": "string" }
+            }
+          },
+          "default": [
+            { "label": "GUIA DE INFORMAÇÕES LBF" },
+            { "label": "GUIA DA EMPREENDEDORA" },
+            { "label": "LBF ECO" },
+            { "label": "BAIXAR CATÁLOGO" }
+          ]
+        },
+        "leftTitle": { "title": "Título (esquerda)", "type": "string" },
+        "leftDescription": {
+          "title": "Descrição (esquerda)",
+          "type": "string"
+        },
+        "leftMoods": {
+          "title": "Moods (4 imagens)",
+          "type": "array",
+          "items": {
+            "title": "Imagem",
+            "type": "object",
+            "properties": {
+              "src": {
+                "title": "Imagem",
+                "type": "string",
+                "widget": { "ui:widget": "media-gallery" }
+              },
+              "caption": { "title": "Legenda", "type": "string" },
+              "alt": { "title": "Alt", "type": "string" }
+            }
+          }
+        },
+        "leftImageDesktop": {
+          "title": "Imagem da esquerda (Desktop)",
+          "type": "string",
+          "description": "Imagem única para desktop. Se fornecida, substitui os moods.",
+          "widget": { "ui:widget": "media-gallery" }
+        },
+        "leftImageMobile": {
+          "title": "Imagem da esquerda (Mobile)",
+          "type": "string",
+          "description": "Imagem única para mobile. Se fornecida, substitui os moods.",
+          "widget": { "ui:widget": "media-gallery" }
+        },
+        "leftImageAlt": {
+          "title": "Alt da imagem da esquerda",
+          "type": "string",
+          "description": "Texto alternativo para a imagem da esquerda"
+        },
+        "rightTitle": { "title": "Título (direita)", "type": "string" },
+        "rightDescriptionHtml": {
+          "title": "Descrição (HTML) direita",
+          "type": "string",
+          "widget": { "ui:widget": "textarea" }
+        },
+        "timeTitle": {
+          "title": "Título – Empreenda no seu tempo",
+          "type": "string"
+        },
+        "rowOneTitle": { "title": "Bloco 1 – Título", "type": "string" },
+        "rowOneDesc": { "title": "Bloco 1 – Descrição", "type": "string" },
+        "rowOneImages": {
+          "title": "Bloco 1 – Imagens",
+          "type": "object",
+          "properties": {
+            "left": {
+              "title": "Imagem esquerda",
+              "type": "string",
+              "widget": { "ui:widget": "media-gallery" }
+            },
+            "right": {
+              "title": "Imagem direita",
+              "type": "string",
+              "widget": { "ui:widget": "media-gallery" }
+            },
+            "altLeft": { "title": "Alt esquerda", "type": "string" },
+            "altRight": { "title": "Alt direita", "type": "string" }
+          }
+        },
+        "rowTwoTitle": { "title": "Bloco 2 – Título", "type": "string" },
+        "rowTwoDesc": { "title": "Bloco 2 – Descrição", "type": "string" },
+        "rowTwoImages": {
+          "title": "Bloco 2 – Imagens",
+          "type": "object",
+          "properties": {
+            "left": {
+              "title": "Imagem esquerda",
+              "type": "string",
+              "widget": { "ui:widget": "media-gallery" }
+            },
+            "right": {
+              "title": "Imagem direita",
+              "type": "string",
+              "widget": { "ui:widget": "media-gallery" }
+            },
+            "altLeft": { "title": "Alt esquerda", "type": "string" },
+            "altRight": { "title": "Alt direita", "type": "string" }
+          }
+        },
+        "ctaLabel": {
+          "title": "Texto do botão (CTA)",
+          "type": "string",
+          "default": "CADASTRAR"
+        },
+        "stepsTitle": {
+          "title": "Título – 3 passos",
+          "type": "string",
+          "default": "3 PASSOS PARA COMEÇAR"
+        },
+        "steps": {
+          "title": "Cards – 3 passos",
+          "type": "array",
+          "items": {
+            "title": "Passo",
+            "type": "object",
+            "properties": {
+              "img": {
+                "title": "Imagem",
+                "type": "string",
+                "widget": { "ui:widget": "media-gallery" }
+              },
+              "n": { "title": "Número (ex.: 01)", "type": "string" },
+              "title": { "title": "Título", "type": "string" },
+              "desc": { "title": "Descrição", "type": "string" }
+            }
+          }
+        },
+        "benefitsTop": {
+          "title": "Benefícios – Linha 1 (4 itens)",
+          "type": "array",
+          "items": {
+            "title": "Benefício",
+            "type": "object",
+            "properties": {
+              "src": {
+                "title": "Ícone/Imagem",
+                "type": "string",
+                "widget": { "ui:widget": "media-gallery" }
+              },
+              "alt": { "title": "Alt", "type": "string" },
+              "text": { "title": "Texto", "type": "string" },
+              "w": { "title": "Largura (px)", "type": "integer" },
+              "h": { "title": "Altura (px)", "type": "integer" },
+              "maxW": { "title": "Max-width do texto (px)", "type": "integer" }
+            }
+          },
+          "default": [
+            {
+              "src": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-hero-tiles-mock-01.png",
+              "text": "Tendências em primeira mão",
+              "w": 81,
+              "h": 81,
+              "maxW": 176
+            },
+            {
+              "src": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-hero-tiles-mock-02.png",
+              "text": "Peças para todos gostos",
+              "w": 72,
+              "h": 72,
+              "maxW": 203
+            },
+            {
+              "src": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-hero-tiles-mock-03.png",
+              "text": "Novidades mensais 100%",
+              "w": 61,
+              "h": 66
+            },
+            {
+              "src": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-hero-tiles-mock-02.png",
+              "text": "Material de marketing exclusivo",
+              "w": 66,
+              "h": 66,
+              "maxW": 285
+            }
+          ]
+        },
+        "benefitsBottom": {
+          "title": "Benefícios – Linha 2 (4 itens)",
+          "type": "array",
+          "items": {
+            "title": "Benefício",
+            "type": "object",
+            "properties": {
+              "src": {
+                "title": "Ícone/Imagem",
+                "type": "string",
+                "widget": { "ui:widget": "media-gallery" }
+              },
+              "alt": { "title": "Alt", "type": "string" },
+              "text": { "title": "Texto", "type": "string" },
+              "w": { "title": "Largura (px)", "type": "integer" },
+              "h": { "title": "Altura (px)", "type": "integer" },
+              "maxW": { "title": "Max-width do texto (px)", "type": "integer" }
+            }
+          },
+          "default": [
+            {
+              "src": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-hero-tiles-mock-01.png",
+              "text": "Sua independência financeira garantida",
+              "w": 84,
+              "h": 66,
+              "maxW": 276
+            },
+            {
+              "src": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-hero-tiles-mock-02.png",
+              "text": "Faça o seu horário",
+              "w": 72,
+              "h": 72
+            },
+            {
+              "src": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-hero-tiles-mock-03.png",
+              "text": "Potencial de ganhos ilimitados",
+              "w": 81,
+              "h": 71,
+              "maxW": 247
+            },
+            {
+              "src": "https://lbfsemijoias.vtexassets.com/arquivos/lbf-hero-tiles-mock-02.png",
+              "text": "Peças de alta procura",
+              "w": 78,
+              "h": 66
+            }
+          ]
+        },
+        "testimonialsTitle": {
+          "title": "Título – Depoimentos",
+          "type": "string",
+          "default": "DEPOIMENTOS"
+        },
+        "testimonialsAutoPlayMs": {
+          "title": "Autoplay (ms – 0 desliga)",
+          "type": "integer",
+          "default": 0
+        },
+        "testimonials": {
+          "title": "Slides de depoimentos",
+          "type": "array",
+          "items": {
+            "title": "Depoimento",
+            "type": "object",
+            "properties": {
+              "logo": {
+                "title": "Logo (35x30)",
+                "type": "string",
+                "widget": { "ui:widget": "media-gallery" }
+              },
+              "logoAlt": { "title": "Logo Alt", "type": "string" },
+              "title": { "title": "Título", "type": "string" },
+              "descHtml": {
+                "title": "Descrição (HTML)",
+                "type": "string",
+                "widget": { "ui:widget": "textarea" }
+              },
+              "author": { "title": "Assinatura (autor)", "type": "string" },
+              "image": {
+                "title": "Imagem direita (390x390)",
+                "type": "string",
+                "widget": { "ui:widget": "media-gallery" }
+              },
+              "imageAlt": { "title": "Imagem Alt", "type": "string" }
+            },
+            "required": ["title", "descHtml", "author", "image"]
+          }
+        },
+        "successMessage": {
+          "title": "Mensagem de Sucesso",
+          "type": "string",
+          "default": "Cadastro realizado com sucesso!"
+        },
+        "alreadySubscribedMessage": {
+          "title": "Mensagem - Já Cadastrado",
+          "type": "string",
+          "default": "Você já está cadastrado!"
+        },
+        "errorMessage": {
+          "title": "Mensagem de Erro",
+          "type": "string",
+          "default": "Ocorreu um erro com sua solicitação"
+        },
+        "invalidEmailMessage": {
+          "title": "Mensagem - Email Inválido",
+          "type": "string",
+          "default": "E-mail inválido"
+        },
+        "namePlaceholder": {
+          "title": "Placeholder - Nome",
+          "type": "string",
+          "default": "Nome completo*"
+        },
+        "cpfCnpjPlaceholder": {
+          "title": "Placeholder - CPF/CNPJ",
+          "type": "string",
+          "default": "CPF/CNPJ*"
+        },
+        "emailPlaceholder": {
+          "title": "Placeholder - Email",
+          "type": "string",
+          "default": "E-mail*"
+        },
+        "cepPlaceholder": {
+          "title": "Placeholder - CEP",
+          "type": "string",
+          "default": "CEP*"
+        },
+        "ruaPlaceholder": {
+          "title": "Placeholder - Rua",
+          "type": "string",
+          "default": "Rua*"
+        },
+        "numeroPlaceholder": {
+          "title": "Placeholder - Número",
+          "type": "string",
+          "default": "Número"
+        },
+        "complementoPlaceholder": {
+          "title": "Placeholder - Complemento",
+          "type": "string",
+          "default": "Complemento"
+        }
+      }
+    }
+  },
+  {
+    "name": "StoreItem",
+    "schema": {
+      "title": "Store Item",
+      "description": "Componente para exibir informações de showrooms/lojas",
+      "type": "object",
+      "properties": {
+        "title": {
+          "title": "Título do Showroom",
+          "type": "string",
+          "default": "Showroom Limeira"
+        },
+        "image": {
+          "title": "Imagem do Showroom",
+          "type": "object",
+          "properties": {
+            "src": {
+              "title": "Imagem",
+              "type": "string",
+              "widget": {
+                "ui:widget": "media-gallery"
+              },
+              "default": "/arquivos/showroom-limeira.png"
+            },
+            "alt": {
+              "title": "Alt da imagem",
+              "type": "string",
+              "default": "Imagem do showroom de limeira"
+            }
+          }
+        },
+        "address": {
+          "title": "Endereço",
+          "type": "string",
+          "default": "Mercado da Semijoia - Av. Mal. Arthur da Costa e Silva, 1275, Salas 19 e 20 - Jardim Glória, Limeira - SP, 13484-350"
+        },
+        "phone": {
+          "title": "Telefone",
+          "type": "string",
+          "default": "(19) 3446-4545"
+        },
+        "operatingHours": {
+          "title": "Horário de funcionamento",
+          "type": "string",
+          "default": "Segunda a Sexta das 09h às 18h - Sábados das 09h às 13h"
+        },
+        "features": {
+          "title": "Recursos/Comodidades",
+          "type": "array",
+          "items": {
+            "title": "Recurso",
+            "type": "string"
+          },
+          "default": [
+            "Estacionamento",
+            "Conexão Wi-fi gratuita",
+            "Retirada na loja"
+          ]
+        },
+        "appointmentButton": {
+          "title": "Botão Agendar Atendimento",
+          "type": "object",
+          "properties": {
+            "text": {
+              "title": "Texto do botão",
+              "type": "string",
+              "default": "Agendar atendimento"
+            },
+            "url": {
+              "title": "URL do botão",
+              "type": "string",
+              "default": "https://api.whatsapp.com/send?phone=5511942922017&text=Olá! Gostaria de agendar um atendimento no Showroom. Poderia me ajudar?"
+            }
+          }
+        },
+        "directionsButton": {
+          "title": "Botão Como Chegar",
+          "type": "object",
+          "properties": {
+            "text": {
+              "title": "Texto do botão",
+              "type": "string",
+              "default": "Como chegar"
+            },
+            "url": {
+              "title": "URL do botão",
+              "type": "string",
+              "default": "https://maps.app.goo.gl/7MKWZMYHjW9GHp5s9"
+            }
+          }
+        }
+      }
+    }
+  }
+]

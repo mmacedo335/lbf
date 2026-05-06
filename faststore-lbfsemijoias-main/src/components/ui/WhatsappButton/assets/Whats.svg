@@ -1,0 +1,19 @@
+<svg width="68" height="68" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_d_2155_48531)">
+<circle cx="34" cy="32" r="30" fill="#0CC143"/>
+<path d="M26.8311 27.4955C26.8311 26.2578 27.3227 25.0708 28.1979 24.1957C29.073 23.3205 30.26 22.8289 31.4977 22.8289L33.831 27.4955L32.0344 30.189C32.747 31.892 34.1012 33.2461 35.8041 33.9588L38.4976 32.1621L43.1643 34.4954C43.1643 35.7331 42.6726 36.9201 41.7975 37.7953C40.9223 38.6704 39.7353 39.1621 38.4976 39.1621C35.4035 39.1621 32.436 37.9329 30.2481 35.745C28.0602 33.5571 26.8311 30.5897 26.8311 27.4955Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27.9874 43.1156C30.9282 44.8176 34.3876 45.392 37.7206 44.7318C41.0536 44.0715 44.0327 42.2217 46.1026 39.5272C48.1724 36.8326 49.1917 33.4773 48.9704 30.0868C48.749 26.6962 47.3022 23.5019 44.8996 21.0993C42.497 18.6967 39.3027 17.2499 35.9121 17.0285C32.5216 16.8072 29.1663 17.8265 26.4717 19.8963C23.7772 21.9662 21.9274 24.9453 21.2671 28.2783C20.6069 31.6113 21.1813 35.0707 22.8833 38.0115L21.0589 43.4583C20.9904 43.6639 20.9804 43.8844 21.0302 44.0953C21.08 44.3062 21.1875 44.4991 21.3407 44.6523C21.494 44.8056 21.6868 44.9131 21.8977 44.9628C22.1086 45.0126 22.3292 45.0027 22.5348 44.9341L27.9874 43.1156Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<filter id="filter0_d_2155_48531" x="0" y="0" width="68" height="68" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="2"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.15 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2155_48531"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_2155_48531" result="shape"/>
+</filter>
+</defs>
+</svg>

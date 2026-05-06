@@ -1,0 +1,71 @@
+.productGridButtons {
+  border-top: 1px solid #c1b1a2;
+  margin: 0 20px;
+
+  @media (min-width: 1024px) {
+    margin: 0;
+  }
+}
+
+.productGridButtonsContainer {
+  display: flex;
+  margin: 40px 0 45px;
+  justify-content: center;
+  gap: 10px;
+  flex-direction: column;
+
+  @media (min-width: 1024px) {
+    gap: 30px;
+    margin: 50px 0;
+    flex-direction: row;
+  }
+
+  .buttonAllProducts {
+    width: 100%;
+    max-width: 100%;
+    border: 1px solid #615756;
+    border-radius: 22px;
+    height: 40px;
+    color: #615756;
+    font-family: Montserrat;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 100%;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 1px;
+
+    @media (min-width: 1024px) {
+      max-width: 306px;
+      height: 44px;
+    }
+  }
+
+  .buttonAreaVip {
+    width: 100%;
+    max-width: 100%;
+    border: 1px solid #615756;
+    background-color: #615756;
+    border-radius: 22px;
+    height: 40px;
+    color: #ffffff;
+    font-family: Montserrat;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 100%;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 1px;
+
+    @media (min-width: 1024px) {
+      max-width: 306px;
+      height: 44px;
+    }
+  }
+}

@@ -1,0 +1,200 @@
+.contentShowrooms {
+  margin: 20px auto 0;
+  width: 100%;
+
+  @media (min-width: 1024px) {
+    max-width: 1200px;
+    margin: 20px auto 0;
+  }
+
+  @media (min-width: 1400px) {
+    max-width: 1306px;
+    margin: 20px auto 0;
+  }
+}
+
+.card {
+  display: flex;
+  gap: 30px;
+  background: #f5f5f5;
+  border-radius: 16px;
+  flex-direction: column;
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+  }
+}
+
+.imageShowroom {
+  img {
+    width: 100%;
+    height: auto;
+
+    @media (min-width: 1024px) {
+      width: 420px;
+    }
+  }
+}
+
+.contentShowroom {
+  padding: 0 20px 20px;
+  position: relative;
+
+  @media (min-width: 1024px) {
+    padding: 20px 0;
+  }
+}
+
+.title {
+  color: #635d57;
+  font-style: normal;
+  font-weight: 400;
+  text-transform: unset;
+  margin: 0 0 20px 0;
+  font-family: "Alta";
+  font-size: 26px;
+  letter-spacing: 2.5px;
+  line-height: 100%;
+
+  @media (min-width: 1024px) {
+    font-size: 32px;
+  }
+}
+
+.contentTextShowroom {
+}
+
+.textShowroom {
+  margin: 10px 0;
+
+  &.twoTexts {
+    display: flex;
+    gap: 20px;
+    flex-direction: column;
+    margin-bottom: 20px;
+
+    @media (min-width: 1024px) {
+      flex-direction: row;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .titleText {
+      width: 100%;
+
+      @media (min-width: 1024px) {
+        width: 30%;
+      }
+
+      &:first-child {
+        width: 100%;
+
+        @media (min-width: 1024px) {
+          width: 70%;
+        }
+      }
+    }
+  }
+}
+
+.titleText {
+  width: 100%;
+  margin: 0;
+  color: #615756;
+  font-size: 16px;
+  font-weight: 400;
+
+  b {
+    color: #615756;
+    font-size: 18px;
+    line-height: 22px;
+    font-weight: 600;
+    margin: 0 0 12px;
+    letter-spacing: 1.5px;
+    display: block;
+
+    @media (min-width: 1024px) {
+      font-size: 22px;
+      line-height: 26px;
+    }
+  }
+
+  p {
+    color: #615756;
+    font-size: 16px;
+    font-weight: 400;
+    margin: 0;
+    line-height: 22px;
+    letter-spacing: 1.5px;
+
+    @media (min-width: 1024px) {
+      font-size: 16px;
+    }
+  }
+
+  a {
+    text-decoration: none;
+    color: #615756;
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 10px 0;
+}
+
+.contentButton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-direction: column;
+  margin-top: 20px;
+
+  @media (min-width: 1024px) {
+    position: absolute;
+    bottom: 20px;
+    flex-direction: row;
+    margin-top: 0;
+  }
+
+  a {
+    text-decoration: none;
+    width: 100%;
+
+    @media (min-width: 1024px) {
+      width: auto;
+    }
+  }
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 10px;
+  gap: 5px;
+  background-color: #c2b4a7;
+  color: #fff;
+  font-family: Montserrat;
+  font-size: 14px;
+  transition: all ease-in-out 0.35s;
+  cursor: pointer;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+
+  @media (max-width: 1024px) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+
+  &.btnAgendamento {
+    svg {
+      max-width: 26px;
+    }
+  }
+}

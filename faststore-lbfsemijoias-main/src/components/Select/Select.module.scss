@@ -1,0 +1,65 @@
+.dropdownButton {
+  height: 54px;
+  @media (max-width: 675px) {
+    width: 100px !important;
+  }
+  [data-fs-button-wrapper] {
+    justify-content: space-between;
+    background-color: #fff;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 20px;
+    text-align: center;
+    color: #000000;
+  }
+
+  span:not([data-fs-button-icon]) {
+    white-space: nowrap;
+  }
+
+  [data-fs-button-icon] {
+    display: block;
+    height: 16px;
+
+    svg {
+      height: 16px;
+      width: 16px;
+    }
+  }
+}
+
+.dropdownButton:focus,
+.dropdownButton:active,
+.dropdownButton:hover {
+  [data-fs-button-wrapper] {
+    border: 1px solid #fff;
+    border-radius: var(--fs-radius-1);
+  }
+}
+
+.dropdownMenu {
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  border: 1px solid #fff;
+  font-size: var(--fs-text-size-2);
+  padding: 6px 0;
+  font-weight: var(--fs-text-weight-medium);
+}
+
+.dropdownItem {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 19.5px;
+  text-align: left;
+  color: #261e1e;
+  border: 0;
+}
+
+.dropdownItemSelected {
+  background-color: #f6f6f6;
+}
+
+.placeholder {
+  white-space: nowrap;
+}

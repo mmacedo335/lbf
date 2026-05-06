@@ -1,0 +1,47 @@
+.drawer {
+  [data-fs-drawer-title] {
+    border-bottom: 1px solid var(--BrandColors-50, #bbbab5);
+    background: rgba(187, 186, 181, 0.1);
+    padding: 16px 16px 16px 0;
+    position: relative;
+    color: var(--BrandColors-300, #5c5b55);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 130%;
+
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::marker {
+      content: "";
+    }
+
+    &::after {
+      content: url("../../../styles/plusIcon.svg");
+      transition: all 0.3 ease-in-out;
+      position: absolute;
+      right: 16px;
+      top: 16px;
+    }
+  }
+
+  [data-fs-drawer-content] {
+    padding: 16px 0;
+  }
+
+  &[open] {
+    [data-fs-drawer-title] {
+      &::after {
+        content: url("../../../styles/minusIcon.svg");
+      }
+    }
+  }
+
+  iframe {
+    border: none;
+  }
+}

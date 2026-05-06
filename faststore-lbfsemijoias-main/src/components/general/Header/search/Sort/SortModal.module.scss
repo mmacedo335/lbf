@@ -1,0 +1,201 @@
+.section {
+  @import "@faststore/ui/src/components/atoms/Button/styles.scss";
+  @import "@faststore/ui/src/components/atoms/Badge/styles.scss";
+  @import "@faststore/ui/src/components/atoms/Checkbox/styles.scss";
+  @import "@faststore/ui/src/components/atoms/Icon/styles.scss";
+  @import "@faststore/ui/src/components/atoms/Input/styles.scss";
+  @import "@faststore/ui/src/components/atoms/Link/styles.scss";
+  @import "@faststore/ui/src/components/atoms/List/styles.scss";
+  @import "@faststore/ui/src/components/atoms/Slider/styles.scss";
+  @import "@faststore/ui/src/components/molecules/DiscountBadge/styles.scss";
+  @import "@faststore/ui/src/components/molecules/Accordion/styles.scss";
+  @import "@faststore/ui/src/components/molecules/InputField/styles.scss";
+  @import "@faststore/ui/src/components/molecules/Modal/styles.scss";
+  @import "@faststore/ui/src/components/molecules/SelectField/styles.scss";
+  @import "@faststore/ui/src/components/organisms/Filter/styles.scss";
+  @import "@faststore/ui/src/components/organisms/FilterSlider/styles.scss";
+  @import "@faststore/ui/src/components/organisms/PriceRange/styles.scss";
+  @import "@faststore/ui/src/components/organisms/SlideOver/styles.scss";
+
+  [data-fs-modal-content] {
+    @media (max-width: 1024px) {
+      width: calc(100% - 40px) !important;
+      padding: 0;
+      transform: translateX(-100%) !important;
+
+      &[data-fs-filter-slider="true"] {
+        left: 0;
+        transform: translateX(0) !important;
+      }
+
+      &[data-fs-slide-over-state="out"] {
+        transform: translateX(-100%) !important;
+      }
+
+      [data-fs-filter-slider-content] {
+        padding: 0;
+        height: calc(100% - 120px);
+
+        [data-fs-slide-over-header] {
+          padding: 0 20px;
+          height: 40px;
+          align-items: center;
+          box-shadow: 0px 1px 3px 0px #0000001a;
+
+          [data-fs-button-wrapper] {
+            @media screen and (max-width: 1024px) {
+              background-color: transparent;
+
+              &:hover {
+                background-color: transparent;
+              }
+            }
+          }
+
+          [data-fs-filter-slider-title] {
+            font-size: 0;
+            line-height: 0;
+            display: flex;
+            align-items: center;
+
+            &::after {
+              content: "Ordenar" !important;
+              font-size: 14px;
+              font-weight: 600;
+              line-height: 22px;
+              color: #615756;
+              letter-spacing: 1.5px;
+              text-transform: uppercase;
+            }
+
+            &::before {
+              content: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTIiIHZpZXdCb3g9IjAgMCAxNiAxMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTQuNjg3NSAwLjkzNzVIMTUiIHN0cm9rZT0iIzYxNTc1NiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNNC42ODc1IDUuNTYyNUgxNSIgc3Ryb2tlPSIjNjE1NzU2IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik00LjY4NzUgMTAuMTg3NUgxNSIgc3Ryb2tlPSIjNjE1NzU2IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik0wLjkzNzUgMS44NzVDMS40NTUyNyAxLjg3NSAxLjg3NSAxLjQ1NTI3IDEuODc1IDAuOTM3NUMxLjg3NSAwLjQxOTczMyAxLjQ1NTI3IDAgMC45Mzc1IDBDMC40MTk3MzMgMCAwIDAuNDE5NzMzIDAgMC45Mzc1QzAgMS40NTUyNyAwLjQxOTczMyAxLjg3NSAwLjkzNzUgMS44NzVaIiBmaWxsPSIjNjE1NzU2Ii8+CjxwYXRoIGQ9Ik0wLjkzNzUgNi41QzEuNDU1MjcgNi41IDEuODc1IDYuMDgwMjcgMS44NzUgNS41NjI1QzEuODc1IDUuMDQ0NzMgMS40NTUyNyA0LjYyNSAwLjkzNzUgNC42MjVDMC40MTk3MzMgNC42MjUgMCA1LjA0NDczIDAgNS41NjI1QzAgNi4wODAyNyAwLjQxOTczMyA2LjUgMC45Mzc1IDYuNVoiIGZpbGw9IiM2MTU3NTYiLz4KPHBhdGggZD0iTTAuOTM3NSAxMS4xMjVDMS40NTUyNyAxMS4xMjUgMS44NzUgMTAuNzA1MyAxLjg3NSAxMC4xODc1QzEuODc1IDkuNjY5NzMgMS40NTUyNyA5LjI1IDAuOTM3NSA5LjI1QzAuNDE5NzMzIDkuMjUgMCA5LjY2OTczIDAgMTAuMTg3NUMwIDEwLjcwNTMgMC40MTk3MzMgMTEuMTI1IDAuOTM3NSAxMS4xMjVaIiBmaWxsPSIjNjE1NzU2Ii8+Cjwvc3ZnPgo=);
+              display: block;
+              width: 15px;
+              height: 20px;
+              margin-right: 10px;
+              margin-top: 8px;
+            }
+          }
+
+          [data-fs-slide-over-header-icon] {
+            width: 25px;
+            height: 25px;
+          }
+          [data-fs-button-wrapper] {
+            svg {
+              width: 20px;
+              height: 20px;
+              color: #1e1d1d;
+            }
+          }
+        }
+      }
+
+      [data-fs-filter-slider-footer] {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        height: 120px; // Reduced height since no clear button
+
+        [data-fs-filter-slider-footer-button-clear] {
+          display: none !important; // Completely hide the clear button
+        }
+
+        [data-fs-filter-slider-footer-button-apply] {
+          width: 100%;
+          height: 40px;
+
+          [data-fs-button-wrapper] {
+            background: #615756;
+            width: 100%;
+            border-radius: 22px;
+          }
+
+          span {
+            font-size: 0;
+            line-height: 0;
+            &::after {
+              content: "APLICAR ORDENAÇÃO";
+              font-size: 14px;
+              font-weight: 600;
+              line-height: 100%;
+              text-align: center;
+              color: #fff;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.sortOptions {
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+}
+
+.sortOption {
+  width: 100%;
+  padding: 13px 0 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #474747;
+  transition: all 0.2s ease;
+  text-align: left;
+  outline: none;
+  border-bottom: 1px solid #c1b1a2;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background-color: transparent;
+  }
+
+  &.selected {
+    background-color: transparent;
+    color: #615756;
+    font-weight: 600;
+  }
+}
+
+.radioButton {
+  width: 14px;
+  height: 14px;
+  border-radius: 7px;
+  border: 1px solid #857874;
+  opacity: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.radioButtonInner {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background-color: #857874;
+}
+
+.optionText {
+  flex: 1;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 22px;
+  letter-spacing: 1.5px;
+  color: #615756;
+}

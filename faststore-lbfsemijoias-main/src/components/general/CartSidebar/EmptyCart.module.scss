@@ -1,0 +1,32 @@
+.emptyCart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.emptyCartContent {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 300px;
+}
+
+.emptyCartTitle {
+  font-family: "Montserrat", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #615756;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.emptyCartMessage {
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #857874;
+  margin: 0;
+  line-height: 1.5;
+}

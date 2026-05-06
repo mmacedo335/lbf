@@ -1,0 +1,32 @@
+.container {
+  width: 100%;
+  margin: 0 auto;
+
+  @media (min-width: 1024px) {
+    max-width: 1200px;
+  }
+
+  @media (min-width: 1400px) {
+    max-width: 1306px;
+  }
+}
+
+.banner {
+  display: flex;
+
+  [data-fs-banner-img] {
+    width: 100%;
+  }
+}
+
+.zoomOnHover {
+  [data-fs-banner-img] {
+    transition: 0.2s ease-in-out;
+
+    @media screen and (min-width: 1024px) {
+      &:hover {
+        transform: scale(1.08);
+      }
+    }
+  }
+}

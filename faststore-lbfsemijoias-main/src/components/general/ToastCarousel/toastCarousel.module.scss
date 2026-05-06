@@ -1,0 +1,24 @@
+.containerItem {
+  display: flex;
+  align-items: center;
+
+  img {
+    border-radius: 4px;
+  }  
+
+  [data-fs-message] {
+    margin-left: 24px;
+  }
+}
+.container {
+  max-width: 487px;
+
+  @media screen and (max-width: 1024px) {
+    width: 100%;
+
+    [data-carousel-buttons="toast-carousel"] {
+      transform: unset;
+      padding: 4.2rem 0;
+    }
+  }
+}

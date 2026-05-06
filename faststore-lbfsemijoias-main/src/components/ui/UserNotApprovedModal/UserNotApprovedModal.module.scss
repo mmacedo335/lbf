@@ -1,0 +1,175 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  padding: 20px;
+}
+
+.modal {
+  background: #ffffff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.closeButton {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #999;
+  z-index: 1;
+  
+  &:hover {
+    color: #333;
+  }
+}
+
+.content {
+  padding: 40px 30px 30px;
+  text-align: center;
+}
+
+.iconContainer {
+  margin-bottom: 24px;
+}
+
+.icon {
+  font-size: 48px;
+  display: inline-block;
+}
+
+.title {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 26px;
+  letter-spacing: 1.5px;
+  color: #615756;
+  margin: 0 0 20px 0;
+}
+
+.message {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 22px;
+  color: #615756;
+  margin: 0 0 16px 0;
+}
+
+.subMessage {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 20px;
+  color: #8a7f7a;
+  margin: 0 0 32px 0;
+}
+
+.contactInfo {
+  background: #f8f7f5;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 0 0 24px 0;
+}
+
+.contactTitle {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 22px;
+  color: #615756;
+  margin: 0 0 8px 0;
+}
+
+.contactText {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 20px;
+  color: #8a7f7a;
+  margin: 0 0 12px 0;
+}
+
+.whatsappButton {
+  display: inline-block;
+  background: #25d366;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 1px;
+  transition: background-color 0.2s ease;
+  
+  &:hover {
+    background: #128c7e;
+  }
+}
+
+.okButton {
+  width: 100%;
+  background: #c1b1a2;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 24px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  
+  &:hover {
+    background: #a89b8f;
+  }
+  
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+@media (max-width: 480px) {
+  .modal {
+    margin: 0 16px;
+  }
+  
+  .content {
+    padding: 32px 24px 24px;
+  }
+  
+  .title {
+    font-size: 16px;
+    line-height: 24px;
+  }
+  
+  .message {
+    font-size: 13px;
+    line-height: 20px;
+  }
+  
+  .subMessage {
+    font-size: 12px;
+    line-height: 18px;
+  }
+}

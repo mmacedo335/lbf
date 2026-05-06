@@ -1,0 +1,104 @@
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+
+  @media (min-width: 1024px) {
+    max-width: 1200px;
+    padding: 0;
+  }
+
+  @media (min-width: 1400px) {
+    max-width: 1306px;
+  }
+}
+
+.title {
+  font-size: 24px;
+  font-family: "Alta";
+  font-weight: 400;
+  letter-spacing: 2.5px;
+  line-height: 100%;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  color: #615756;
+
+  @media (min-width: 1024px) {
+    margin-bottom: 21px;
+    font-size: 32px;
+  }
+}
+
+.content {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 1px;
+  color: #615756;
+  font-weight: 500;
+
+  @media (min-width: 1024px) {
+    margin-bottom: 21px;
+    font-size: 16px;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: 1px;
+    color: #615756;
+    font-weight: 500;
+    margin: 0 0 12px;
+  }
+  strong {
+    font-weight: 700;
+  }
+  br {
+    content: "";
+  }
+}
+
+.collapsed {
+  max-height: 352px;
+  overflow: hidden;
+  position: relative;
+
+  @media (min-width: 1024px) {
+    max-height: var(--collapsed-max, 154px);
+  }
+}
+
+.collapsed::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 48px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 1)
+  );
+}
+
+.expanded {
+  max-height: none;
+}
+
+.toggle {
+  padding: 16px 0 59px;
+  border: inherit;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 100%;
+  cursor: pointer;
+  text-transform: uppercase;
+  color: #615756;
+  text-decoration: underline;
+
+  @media (min-width: 1024px) {
+    padding: 21px 0 50px;
+  }
+}

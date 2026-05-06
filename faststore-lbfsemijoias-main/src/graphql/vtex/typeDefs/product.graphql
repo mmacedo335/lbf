@@ -1,0 +1,32 @@
+type Collection {
+  id: String!
+  name: String!
+  highlight: Boolean!
+}
+
+type Installments {
+  installmentPaymentSystemName: String!
+  installmentValue: Float!
+  installmentInterest: Float!
+  installmentNumber: Float!
+}
+
+type FlagHighLight {
+  id: String!
+  name: String!
+}
+
+type DiscountHighlights {
+  name: String!
+}
+
+extend type StoreProduct {
+  collections: [Collection!]!
+  availableInstallments: [Installments]
+  flagHighLights: [FlagHighLight]
+  productLink: String
+  discountHighlights: [DiscountHighlights]
+  productVideos: [String]
+  metaDescription: String
+}
+

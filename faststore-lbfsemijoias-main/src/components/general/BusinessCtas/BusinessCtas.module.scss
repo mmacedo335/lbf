@@ -1,0 +1,124 @@
+$brand-primary: #615756;
+$brand-secondary: #857874;
+
+.ctas {
+  width: 100%;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 0 20px;
+  margin-top: 25px;
+
+  @media(max-width: 768px){
+     grid-template-columns: 1fr!important;
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px; 
+    margin-top: 45px;
+    padding: 0;
+    max-width: 1200px;
+  }
+
+  @media (min-width: 1400px) {
+    margin-top: 52px;
+    max-width: 1306px;
+  }
+}
+
+.card {
+  width: 100%;
+  text-align: center;
+  border: none;
+  padding: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 500px; 
+  margin: auto;
+
+  @media (min-width: 1024px) {
+    height: 195px;
+    border: 1px solid $brand-secondary;
+    padding: 0 40px;
+    border-radius: 16px;
+    transition: all 0.4s ease-in-out;
+
+    &:hover {
+      background-color: hsl(29deg 20% 70% / 10%);
+      border: 1px solid transparent;
+      transition: all 0.4s ease-in-out;
+
+      .btn {
+        background-color: #615756;
+        color: white;
+        transition: all 0.4s ease-in-out;
+      }
+    }
+  }
+
+  @media (min-width: 1400px) {
+    padding: 0 55px;
+  }
+}
+
+.title {
+  display: none;
+  margin: 0 0 18px;
+  color: $brand-primary;
+  font-size: 32px;
+  font-weight: 400;
+    font-family: "Montserrat", sans-serif;
+
+  line-height: 1;
+  letter-spacing: 2.5px;
+  padding: 0 16px;
+
+  @media (min-width: 1024px) {
+    display: block;
+    font-size: 26px;
+  }
+
+  @media (min-width: 1400px) {
+    font-size: 30px;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 34px;
+  border: 1px solid $brand-primary;
+  border-radius: 22px;
+
+  text-decoration: none;
+  text-transform: uppercase;
+  color: $brand-primary;
+
+  font-family: "Montserrat", sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+
+  transition: opacity 0.2s ease;
+
+  @media (min-width: 1024px) {
+    height: 44px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.4s ease-in-out;
+
+    &:hover {
+      background-color: #615756;
+      color: white;
+      transition: all 0.4s ease-in-out;
+    }
+  }
+}

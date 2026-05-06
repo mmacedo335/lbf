@@ -1,0 +1,98 @@
+.searchRoot {
+  display: block;
+  width: 100%;
+
+  .inputWrapper {
+    position: relative;
+  }
+
+  .closeBtn {
+    position: absolute;
+    right: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 25px;
+    height: 25px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjUiIGhlaWdodD0iMjUiIHZpZXdCb3g9IjAgMCAyNSAyNSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzIxNTVfNTgwMzkpIj4KPHBhdGggZD0iTTE5LjUzMTIgNS40Njg3NUw1LjQ2ODc1IDE5LjUzMTIiIHN0cm9rZT0iIzg1Nzg3NCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMTkuNTMxMiAxOS41MzEyTDUuNDY4NzUgNS40Njg3NSIgc3Ryb2tlPSIjODU3ODc0IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfMjE1NV81ODAzOSI+CjxyZWN0IHdpZHRoPSIyNSIgaGVpZ2h0PSIyNSIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K");
+    display: none;
+
+    @media (min-width: 1024px) {
+      display: block;
+    }
+  }
+
+  :global([data-fs-icon-button][type="submit"]) {
+    box-shadow: none;
+    border: none;
+    background: transparent;
+  }
+
+  :global([data-fs-search-input-field]) {
+    position: relative;
+  }
+
+  :global([data-fs-search-input-field]) :global([data-fs-icon-button]) {
+    position: absolute;
+    right: 12px;
+    top: 8px;
+  }
+
+  :global([data-fs-icon-button][type="submit"]:hover),
+  :global([data-fs-icon-button][type="submit"]:focus),
+  :global([data-fs-icon-button][type="submit"]:focus-visible) {
+    box-shadow: none;
+    background: transparent;
+  }
+}
+
+.inputSearch {
+  &[data-fs-search-input-field-input] {
+    border: 1px solid #857874;
+    border-radius: 20px;
+    padding: 11px 20px;
+    height: 40px;
+    width: 100%;
+    color: #857874;
+    // display: none;
+
+    @media (min-width: 1024px) {
+      width: 350px;
+    }
+
+    @media (min-width: 1400px) {
+      width: 400px;
+    }
+
+    &:hover,
+    &:focus,
+    &:focus-visible {
+      box-shadow: none;
+      outline: none;
+      border-color: #857874;
+    }
+
+    &::placeholder {
+      color: #857874;
+      opacity: 1;
+    }
+    &::-webkit-input-placeholder {
+      color: #857874;
+    }
+    &::-moz-placeholder {
+      color: #857874;
+    }
+    &:-ms-input-placeholder {
+      color: #857874;
+    }
+    &:-moz-placeholder {
+      color: #857874;
+    }
+
+    & {
+      box-shadow: none;
+    }
+  }
+}

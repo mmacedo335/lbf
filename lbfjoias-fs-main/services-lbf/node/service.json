@@ -1,0 +1,32 @@
+{
+  "memory": 512,
+  "ttl": 10,
+  "timeout": 30,
+  "minReplicas": 2,
+  "maxReplicas": 4,
+  "workers": 1,
+  "routes": {
+    "status": {
+      "path": "/_v/status/:code",
+      "public": true
+    },
+    "historicoPedidos": {
+      "path": "/historico-pedidos",
+      "public": true,
+      "handlers": [
+        "historicoPedidos"
+      ]
+    },
+    "inventory": {
+      "path": "/_v/inventory/:skuId",
+      "public": true,
+      "handlers": [
+        "inventory"
+      ]
+    },
+    "sitemapXml": {
+      "path": "/sitemap.xml",
+      "public": true
+    }
+  }
+}

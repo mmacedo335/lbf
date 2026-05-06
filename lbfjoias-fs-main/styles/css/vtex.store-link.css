@@ -1,0 +1,16 @@
+.label--back {
+  font-family: Montserrat;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 1.5px;
+  text-align: center;
+  color: #615756;
+  text-decoration: none;
+  text-transform: uppercase;
+  margin-left: 16px;
+}
+
+.link--back {
+  text-decoration: none;
+}

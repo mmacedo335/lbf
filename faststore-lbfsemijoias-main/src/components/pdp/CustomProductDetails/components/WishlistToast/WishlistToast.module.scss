@@ -1,0 +1,14 @@
+.wishListToast {
+  display: flex;
+  width: 399px;
+  max-width: 100%;
+  position: absolute;
+  right: 0;
+  top: -70px;
+  padding: 10px 20px;
+  border-radius: 5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  z-index: 999;
+  transition: opacity 0.3s ease;
+  background: #fff;
+}

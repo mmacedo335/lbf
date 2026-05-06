@@ -1,0 +1,77 @@
+.pdpCartToast {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  min-width: 50px;
+  height: 29px;
+  background: #c1b1a2;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px 0 7px;
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+
+  @media (min-width: 1024px) {
+    top: 12px;
+    right: 20px;
+    min-width: 78px;
+    height: 42px;
+    gap: 9px;
+    z-index: 10;
+    padding: 0 7px;
+  }
+
+  &.visible {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  &.hidden {
+    transform: translateY(-10px);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.cartIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  max-width: 15px;
+
+  @media (min-width: 1024px) {
+    max-width: 22px;
+  }
+}
+
+.quantity {
+  background: #ffffff;
+  width: 21px;
+  height: 21px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 14px;
+  letter-spacing: 1.5px;
+  color: #615756;
+  flex-shrink: 0;
+
+  @media (min-width: 1024px) {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+    line-height: 14px;
+  }
+}

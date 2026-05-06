@@ -1,0 +1,75 @@
+.downloadButton {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+  background: #615756;
+  width: 34px;
+  height: 34px;
+  border-radius: 50px;
+
+  @media (min-width: 1024px) {
+    top: 520px;
+    bottom: inherit;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+  }
+
+  &::after {
+    content: "";
+    display: block;
+    width: 18px;
+    height: 16px;
+    background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABMAAAASCAYAAAC5DOVpAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACpSURBVHgB5ZTRDcIgEIb/M77LCB3BDaoT2A3qCI7iCG7gCLpB4wSO4AjnkR4JadpylL71SygFfr6QcAEwwMwN1kBEJ+45prI72DmkAjmyJFuW6Q26iTVnLhUJVloKnW4MpVHruNOxswqvkbDR/0skapFDJPwN+jzRiJBNIgk8pN0MwnYmc5f2JPm8/AQRnbGQ4Fi1zvba+yuvUEiQ+eflizLepCeqUc7nD8pUuLVdc5MYAAAAAElFTkSuQmCC);
+    background-size: 100% 100%;
+    position: relative;
+    top: -2px;
+    left: 0;
+
+    @media (min-width: 1024px) {
+      width: 21px;
+      height: 19px;
+      left: 1px;
+    }
+  }
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  &.downloading {
+    background: rgba(193, 177, 162, 0.1);
+    border-color: #c1b1a2;
+
+    span {
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+}

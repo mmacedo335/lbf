@@ -1,0 +1,8 @@
+.carouselImageEachProduct {
+  position: relative;
+  width: 100%;
+
+  [data-carousel-image-banner] {
+    object-fit: cover;
+  }
+}

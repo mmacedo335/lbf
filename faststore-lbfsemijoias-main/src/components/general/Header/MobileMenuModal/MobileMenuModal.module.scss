@@ -1,0 +1,272 @@
+$brand: #615756;
+$overlay: rgba(0, 0, 0, 0.5);
+$radius: 16px;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: $overlay;
+  z-index: 9990;
+  display: flex;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+.panel {
+  width: 85vw;
+  max-width: 420px;
+  height: 100%;
+  background: #fff;
+  border-radius: 0;
+  animation: slideIn 0.28s ease-out;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  position: relative;
+}
+
+.header {
+  padding: 12px 20px 10px;
+  border-bottom: 1px solid #eee;
+  position: relative;
+  box-shadow: 0px 1px 3px 0px #0000001a;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: #857874;
+
+  .icon {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.userRow {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  align-items: start;
+  gap: 8px;
+}
+
+.userIcon {
+  width: 16px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  color: $brand;
+
+  svg {
+    width: 16px;
+    height: 17px;
+  }
+}
+
+.welcomeTitle {
+  display: inline-block;
+  color: $brand;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  line-height: 100%;
+  font-weight: 500;
+}
+
+.welcomeSubtitle {
+  margin: 8px 0 10px;
+  color: #615756;
+  font-size: 12px;
+  line-height: 100%;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+.authButtons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+
+  &:has(.btn:only-child) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 34px;
+  border-radius: 22px;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 1px;
+  line-height: 100%;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btnPrimary {
+  background: $brand;
+  color: #fff;
+}
+
+.btnOutline {
+  background: #fff;
+  color: $brand;
+  border: 1px solid $brand;
+}
+
+.content {
+  padding: 19px 20px 10px;
+  overflow-y: auto;
+  margin-right: 3px;
+
+  &::-webkit-scrollbar {
+    width: 3px;
+    height: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    width: 3px;
+    height: 3px;
+    background: #615756;
+  }
+
+  &::-webkit-scrollbar-track-piece {
+    width: 2px;
+    height: 2px;
+    background: #ddd;
+  }
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.subHeader .list {
+  margin-top: 12px;
+}
+
+.row {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 10px 8px;
+  color: #615756;
+  background: #fff;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+  height: auto;
+  min-height: auto;
+}
+
+.rowText {
+  flex: 1;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+}
+
+.chevron {
+  width: 18px;
+  height: 18px;
+  color: #857874;
+}
+
+.link {
+  display: block;
+  padding: 8px 7px;
+  color: #615756;
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: 1.5px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.bold {
+  font-weight: 700;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.underline {
+  text-decoration: underline;
+}
+
+.subHeader {
+  padding: 0;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: $brand;
+  font-weight: 700;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  width: 100%;
+  border-bottom: 1px solid #c1b1a2;
+  padding-bottom: 12px;
+
+  span {
+    width: 100%;
+    padding-right: 18px;
+  }
+
+  .icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.footer {
+  border-top: 1px solid #eee;
+  padding: 18px 20px;
+  display: grid;
+  gap: 12px;
+  box-shadow: 0px -1px 3px 0px #0000001a;
+}
+
+.footerLink {
+  color: #615756;
+  text-decoration: none;
+  font-size: 12px;
+  line-height: 8px;
+  letter-spacing: 1.5px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* garante que só aparece em telas pequenas */
+@media (min-width: 1024px) {
+  .overlay {
+    display: none;
+  }
+}

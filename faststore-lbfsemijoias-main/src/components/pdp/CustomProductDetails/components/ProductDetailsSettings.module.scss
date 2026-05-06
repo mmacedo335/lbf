@@ -1,0 +1,110 @@
+.container {
+  margin: 20px 0 0;
+
+  .notifyMeContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+
+  .notifyMeButton {
+    width: 100%;
+    height: 50px;
+    background: #615756;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-family: "Montserrat", sans-serif;
+  }
+
+  [data-buy-quantity] {
+    display: flex;
+    gap: 12px;
+
+    @media (min-width: 1024px) {
+      gap: 30px;
+    }
+
+    [data-fs-quantity-selector] {
+      display: flex;
+      background-color: #c1b1a2;
+      height: 44px;
+      border-radius: 8px;
+      text-align: center;
+      align-items: center;
+      width: 96px;
+      min-width: 96px;
+      justify-content: space-between;
+      padding: 0 3px;
+
+      @media (min-width: 1024px) {
+        width: 150px;
+        min-width: 150px;
+        padding: 0 12px;
+        height: 50px;
+      }
+
+      [data-fs-button] {
+        cursor: pointer;
+        color: #615756;
+        font-size: 20px;
+
+        &:disabled {
+          cursor: not-allowed;
+          opacity: 0.5;
+        }
+      }
+
+      [data-fs-icon] {
+        transform: scale(1);
+
+        @media (min-width: 1024px) {
+          transform: scale(1.2);
+        }
+      }
+
+      [data-fs-input] {
+        min-width: 34px;
+        max-width: 34px;
+        height: 34px;
+        border: none;
+        color: #615756;
+        font-family: "Montserrat";
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 14px;
+        letter-spacing: 1.5px;
+        background: white;
+        display: flex;
+        align-items: center;
+        border-radius: 8px;
+        text-align: center;
+        outline: 0;
+        appearance: textfield;
+
+        @media (min-width: 1024px) {
+          min-width: 40px;
+          max-width: 40px;
+          height: 40px;
+        }
+      }
+
+      &::-webkit-outer-spin-button,
+      &::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+
+      &[type="number"] {
+        -moz-appearance: textfield;
+      }
+    }
+  }
+}

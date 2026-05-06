@@ -1,0 +1,16 @@
+.wishlistButton {
+  [data-fs-button-wrapper] {
+    border: none;
+    line-height: 100%;
+    border-radius: 50%;
+    display: block;
+    height: 38px;
+    width: 38px;
+  
+    transition: background 300ms;
+
+    &:hover {
+      background: #EEEEEE;
+    }
+  }
+}

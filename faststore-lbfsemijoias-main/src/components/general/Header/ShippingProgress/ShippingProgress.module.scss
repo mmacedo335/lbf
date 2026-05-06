@@ -1,0 +1,103 @@
+.shippingProgress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+
+  img {
+    max-width: 22px;
+    max-height: 15px;
+  }
+}
+
+.progressContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.progressText {
+  color: #615756;
+  font-family: "Montserrat", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0;
+  white-space: nowrap;
+  margin-left: 8px;
+
+  @media (min-width: 1024px) {
+    font-size: 12px;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+}
+
+.progressBar {
+  width: 347px;
+  height: 8px;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+
+  @media (min-width: 1024px) {
+    width: 280px;
+  }
+
+  @media (min-width: 1400px) {
+    width: 347px;
+  }
+}
+
+.progressFill {
+  height: 100%;
+  background: #62d22b;
+  border-radius: 8px;
+  transition: width 0.3s ease;
+}
+
+.freeShippingText {
+  color: #615756;
+  font-family: "Montserrat", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0;
+  margin-left: 8px;
+
+  @media (min-width: 1024px) {
+    font-size: 12px;
+  }
+
+  span {
+    font-weight: 700;
+  }
+}
+
+// Responsividade
+@media (max-width: 768px) {
+  .progressBar {
+    width: 280px;
+  }
+
+  .progressText {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .progressBar {
+    width: 220px;
+  }
+
+  .progressText {
+    font-size: 9px;
+  }
+}

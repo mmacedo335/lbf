@@ -1,0 +1,139 @@
+.cartCollectionContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 18px;
+}
+
+.cartCollectionImage {
+  max-width: 137px;
+  max-height: 137px;
+}
+
+.container_cart_slider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #F5F5F5;
+  gap: 16px;
+  padding: 12px 20px;
+}
+
+.title_cart_slider {
+  color: #000;
+  text-align: center;
+  font-family: "Montserrat";
+  font-size: 18px !important;
+  font-style: normal !important;
+  font-weight: 500 !important;
+  line-height: normal !important;
+  text-transform: unset !important;
+}
+
+.cart_carousel_container {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  padding-bottom: 30px;
+  
+  [data-embla-dots] {
+    bottom: -23px;
+  }
+  
+  [data-embla-dot-type=circle]:before {
+    background: #D9D9D9;
+    border: 1px solid #D9D9D9;
+    content: "";
+  }
+
+  [data-embla-dot-type=circle][data-carousel-dot-selected=true]::after {
+    background: #6F6E68;
+    width: 10px;
+    height: 10px;
+    border: 1px solid #6F6E68;
+  }
+}
+
+.cartCollectionPriceContainer {
+  display: flex;
+  flex-direction: row;
+  margin-top: 16px;
+  margin-bottom: 12px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cartCollectionPriceContainer button {
+  border: 1px solid #BBBAB5;
+  background: #EDEAEA;
+  max-width: 93px;
+  max-height: 27px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cartCollectionPriceContainer button span {
+  color: #5C5B55;
+  text-align: center;
+  font-family: Montserrat;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  text-transform: uppercase;
+}
+
+.cartCollectionPrice {
+  color: #393939;
+  font-family: Montserrat;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.cartCollectionTitle {
+  color: #626262;
+  font-family: Montserrat !important;
+  font-size: 14px !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  line-height: 22px;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  text-align: left !important;
+  text-transform: capitalize !important;
+}
+
+@media screen and (max-width: 1024px) {
+  .cartCollectionImage {
+    max-width: 122px;
+    max-height: 122px;
+  }
+
+  .cartCollectionPriceContainer button span {
+    font-size: 10px !important;
+    font-weight: 500 !important;
+  }
+
+  .cartCollectionContainer {
+    gap: 12px;
+  }
+
+  .cartCollectionTitle {
+    font-size: 12px !important;
+  }
+
+  .title_cart_slider {
+    font-size: 16px !important;
+  }
+
+  .cartCollectionPrice {
+    font-weight: 600 !important;
+  }
+}

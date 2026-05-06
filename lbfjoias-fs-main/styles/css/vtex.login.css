@@ -1,0 +1,42 @@
+.contentForm {
+  min-width: 22rem;
+}
+
+.formTitle {
+  color: rgba(0, 0, 0, 0.8);
+  font-family: "Montserrat";
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24.46px;
+}
+
+.optionsListItem .button :global(.vtex-button) {
+  background: #615756;
+  border-radius: 5px;
+  border: none;
+  font-family: "Montserrat";
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 14.68px;
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid #615756;
+}
+
+.optionsListItem .emailPasswordOptionBtn :global(.vtex-button),
+.optionsListItem .googleOptionBtn :global(.vtex-button),
+.optionsListItem .facebookOptionBtn :global(.vtex-button) {
+  background: rgba(255, 255, 255, 0.9);
+  color: #615756;
+  border: 1px solid #615756;
+}
+
+.optionsListItem .oauthLabel {
+  font-family: "Montserrat";
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 14.68px;
+}
+
+.contentAlwaysWithOptions {
+  max-width: 758px;
+}

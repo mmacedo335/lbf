@@ -1,0 +1,47 @@
+.submenuOverlay {
+  position: fixed;
+  top: 172px;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(42, 37, 37, 0.6);
+  z-index: 999;
+  pointer-events: none;
+}
+
+.submenu {
+  position: fixed;
+  background: #ffffff;
+  border-radius: 0 0 16px 16px;
+  width: 315px;
+  padding: 25px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  pointer-events: auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  margin-top: -2px;
+}
+
+.submenuRight {
+  right: 20px !important;
+  left: inherit !important;
+  margin-left: auto;
+}
+
+.submenuItem {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: 1.5px;
+  color: #615756;
+  text-decoration: none;
+  transition: color 0.2s;
+
+  &:hover {
+    color: #c1b1a2;
+    font-weight: 700 !important;
+  }
+}

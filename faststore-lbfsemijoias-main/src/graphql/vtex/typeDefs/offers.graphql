@@ -1,0 +1,23 @@
+extend type StoreOrganization {
+  sellerName: String!
+}
+
+extend type StoreProductGroup {
+  specificationGroups: [Specifications]
+}
+
+type Specifications {
+  originalName: String
+  name: String
+  specifications: [SpecificationGroups]
+}
+
+type SpecificationGroups {
+ originalName: String
+ name: String
+ values: [String]
+}
+
+extend type StoreOffer {
+  buyTogetherItems: [StoreProduct!]!
+}

@@ -1,0 +1,44 @@
+.logoWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 2px solid #c1b1a2;
+  padding-block: 10px;
+  margin-bottom: 1rem;
+}
+
+.navMenu {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.menuItemWrapper{
+  position: relative;
+}
+.menuItemWrapper:hover  .submenu-nav {
+  opacity: 1;
+  pointer-events: all;
+  visibility: visible;
+}
+.menuItemOption{
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    padding: 0;
+    height: 41px;
+    align-items: center;
+    position: relative;
+    font-size: 14px;
+    color: #615756;
+    font-weight:500;
+    text-decoration:none;
+}
+
+.submenu-nav{
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: all 300ms ease;
+  position: absolute;
+}

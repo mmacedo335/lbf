@@ -1,0 +1,19 @@
+# Disallow all crawlers access to certain pages.
+User-agent: *
+Disallow: *?PS=*
+Disallow: /*?PS=*
+Disallow: */img/*
+Disallow: */account/*
+Disallow: */login/*
+Disallow: */checkout/*
+Disallow: */busca/*
+Disallow: */quick-view/*
+Disallow: */espiar/*
+Disallow: /*map=*
+Disallow: /*P=*
+Disallow: /*O=*
+Disallow: */sistema/*
+Noindex: */buscapagina/*
+Noindex: */api/io/login
+Noindex: */checkout/*
+Sitemap: https://lbfsemijoias.vtex.app/sitemap.xml

@@ -1,0 +1,222 @@
+.wrapper {
+  display: block;
+  margin-top: 50px;
+  margin-bottom: 54px;
+
+  @media (min-width: 1024px) {
+    margin-bottom: 68px;
+  }
+
+  .wrapperButtons {
+    border-top: 1px solid #c1b1a2;
+  }
+
+  .wrapperButtonsContainer {
+    display: flex;
+    margin: 40px 0 45px;
+    justify-content: center;
+    gap: 10px;
+    flex-direction: column;
+
+    @media (min-width: 1024px) {
+      gap: 30px;
+      margin: 50px 0;
+      flex-direction: row;
+    }
+
+    a {
+      width: 100%;
+      text-decoration: none;
+      cursor: pointer;
+
+      @media (min-width: 1024px) {
+        width: 305px;
+      }
+    }
+
+    .buttonAllProducts {
+      width: 100%;
+      max-width: 100%;
+      border: 1px solid #615756;
+      border-radius: 22px;
+      height: 40px;
+      color: #615756;
+      font-family: Montserrat;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 100%;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 1px;
+      cursor: pointer;
+
+      @media (min-width: 1024px) {
+        max-width: 306px;
+        height: 44px;
+      }
+
+      &.disabled,
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.4;
+        pointer-events: none;
+      }
+    }
+
+    .buttonAreaVip {
+      width: 100%;
+      max-width: 100%;
+      border: 1px solid #615756;
+      background-color: #615756;
+      border-radius: 22px;
+      height: 40px;
+      color: #ffffff;
+      font-family: Montserrat;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 100%;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 1px;
+
+      @media (min-width: 1024px) {
+        max-width: 306px;
+        height: 44px;
+      }
+    }
+  }
+
+  .count {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 48px;
+  }
+
+  .progressWrapper {
+    width: 100%;
+    max-width: 233px;
+    height: 3px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    background: #e2e2e2;
+
+    .progressComplete {
+      display: block;
+      border-radius: 20px;
+      height: 3px;
+      background: #6f6e68;
+    }
+  }
+
+  .countText {
+    color: #6f6e68;
+    font-family: "Montserrat", sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 150%;
+
+    span {
+      font-weight: 500;
+    }
+  }
+
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+
+    @media screen and (max-width: 390px) {
+      gap: 8px;
+    }
+
+    @media screen and (max-width: 325px) {
+      gap: 0;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .pagesContainer {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+
+      .ellipsis {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        color: #5c5b55;
+        text-align: center;
+        font-family: "Montserrat", sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 300;
+        line-height: 30px;
+      }
+
+      .pageButton {
+        cursor: pointer;
+        display: block;
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        color: #5c5b55;
+        text-align: center;
+        font-family: "Montserrat", sans-serif;
+        text-decoration: none;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 300;
+        line-height: 24px;
+
+        &.active {
+          border: 1px solid #5c5b55;
+        }
+      }
+    }
+
+    .stepButton {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+
+      @media screen and (max-width: 390px) {
+        padding: 0;
+      }
+
+      &.disabled,
+      &.disabled2 {
+        cursor: not-allowed;
+        opacity: 0.4;
+      }
+
+      span {
+        color: #6f6e68;
+        text-align: center;
+        font-family: "Montserrat", sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 300;
+        line-height: 150%;
+        text-decoration: none;
+
+        @media screen and (max-width: 768px) {
+          display: none;
+        }
+      }
+    }
+  }
+}

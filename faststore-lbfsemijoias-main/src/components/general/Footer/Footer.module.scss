@@ -1,0 +1,399 @@
+.footer {
+  background: white;
+  padding: 0;
+
+  .footerContainer {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+
+    @media screen and (min-width: 1023px) {
+      margin: 0 auto;
+      max-width: 1200px;
+      padding: 0;
+    }
+
+    @media (min-width: 1400px) {
+      max-width: 1306px;
+    }
+  }
+
+  .firstRow {
+    display: flex;
+    justify-content: space-between;
+    padding: 40px 0 32px;
+  }
+
+  .secondRow {
+    display: flex;
+    justify-content: start;
+    padding-bottom: 32px;
+    gap: 62px;
+    align-items: center;
+  }
+
+  .finalRow {
+    border-top: 1px solid rgba(34, 34, 34, 0.2);
+    padding: 17px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: space-between;
+    margin: 0 30px;
+
+    p {
+      color: #615756;
+      text-align: center;
+      font-size: 11px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 20px;
+      font-family: "Montserrat", sans-serif;
+      letter-spacing: 1.5px;
+    }
+  }
+}
+
+.footerPartnerLogos {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.footerColumns {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 80px;
+
+  @media (min-width: 1024px) {
+    gap: 40px;
+  }
+
+  @media (min-width: 1400px) {
+    gap: 80px;
+  }
+
+  h3 {
+    color: #615756;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    margin: 0;
+    letter-spacing: 1.5px;
+    font-family: "Montserrat", sans-serif;
+
+    @media (min-width: 1024px) {
+      margin: 0 0 17px;
+    }
+  }
+
+  .footerSocialInsideMobile {
+    margin-bottom: 22px;
+    @media (min-width: 1024px) {
+      display: none;
+    }
+  }
+
+  .footerSocialInside {
+    display: none;
+
+    @media (min-width: 1024px) {
+      margin-top: 36px;
+      display: block;
+    }
+  }
+
+  .footerColumnsContainer {
+    padding: 2px 0 11px 0;
+    align-items: center;
+    border-bottom: 1px solid #c1b1a2;
+
+    @media (min-width: 1024px) {
+      border: inherit;
+      padding: 0;
+    }
+
+    &:nth-child(3) {
+      p {
+        white-space: nowrap;
+      }
+    }
+
+    &:last-child {
+      p {
+        margin-bottom: 9px;
+
+        @media (min-width: 1024px) {
+          margin-bottom: 17px;
+        }
+
+        &:last-child {
+          strong {
+            display: block;
+          }
+        }
+      }
+    }
+
+    [aria-expanded="true"] {
+      .footerColumnArrow {
+        svg {
+          transform: rotate(180deg);
+        }
+      }
+    }
+
+    .footerColumnHeader {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0;
+
+      .footerColumnArrow {
+        @media (min-width: 1024px) {
+          display: none;
+        }
+
+        svg {
+          color: inherit;
+          stroke: currentColor;
+
+          -webkit-tap-highlight-color: transparent;
+        }
+      }
+    }
+  }
+
+  .footerColumnLinks {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 225px;
+    margin-top: 12px;
+
+    @media (min-width: 1024px) {
+      margin-top: 0;
+    }
+
+    .footerColumnLink,
+    .footerColumnItem,
+    .footerColumnLink a,
+    .footerColumnItem a {
+      color: #615756;
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 17px;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      font-family: "Montserrat", sans-serif;
+      text-decoration: none;
+
+      @media (min-width: 1024px) {
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 22px;
+      }
+
+      @media (min-width: 1400px) {
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 24px;
+      }
+    }
+
+    .footerColumnLink:hover {
+      color: #000;
+    }
+  }
+}
+
+.footerColumnPanel[data-open="false"] {
+  display: none;
+
+  @media (min-width: 1024px) {
+    display: block;
+  }
+}
+
+.footerColumnPanel[data-open="true"] {
+  display: block;
+}
+
+.footerSocial {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .footerSocialMedias {
+    display: flex;
+    gap: 8px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+    @media (min-width: 1024px) {
+      flex-direction: column;
+      align-items: start;
+    }
+
+    .footerSocialMediasContent {
+      display: flex;
+      gap: 14px;
+
+      img {
+        width: 26px;
+        height: 26px;
+
+        @media (min-width: 1024px) {
+          width: 34px;
+          height: 34px;
+        }
+      }
+    }
+
+    p {
+      color: #615756;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 100%;
+      letter-spacing: 1.5px;
+      font-family: "Montserrat", sans-serif;
+      margin: 0;
+
+      @media (min-width: 1024px) {
+        margin: 0 0 21px;
+      }
+    }
+  }
+}
+
+.footerPayments {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  @media screen and (min-width: 1023px) {
+    flex-direction: row;
+  }
+
+  a {
+    text-align: center;
+    align-items: center;
+    display: flex;
+  }
+
+  p {
+    color: #615756;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 100%;
+    letter-spacing: 1.5px;
+    font-family: "Montserrat", sans-serif;
+    margin: 0;
+    text-align: center;
+    align-items: center;
+    display: flex;
+  }
+
+  .footerPaymentsCards {
+    display: flex;
+    gap: 13px;
+
+    img {
+      width: auto;
+    }
+  }
+}
+
+.finalRowContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: column;
+  gap: 18px;
+
+  @media (min-width: 1023px) {
+    flex-direction: row;
+  }
+}
+
+.footerSecurity {
+  gap: 20px;
+  text-align: start;
+  align-items: start;
+  display: flex;
+  flex-direction: column;
+
+  @media screen and (min-width: 1023px) {
+    flex-direction: row;
+    text-align: center;
+    align-items: center;
+  }
+
+  p {
+    color: #615756;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 100%;
+    letter-spacing: 1.5px;
+    font-family: "Montserrat", sans-serif;
+    margin: 0;
+    text-align: center;
+    align-items: center;
+    display: flex;
+  }
+
+  a {
+    text-align: center;
+    align-items: center;
+    display: flex;
+  }
+
+  .footerSecurityCards {
+    display: flex;
+    gap: 13px;
+  }
+}
+
+@media screen and (max-width: 1023px) {
+  .footer {
+    padding: 0 0 58px;
+
+    .firstRow,
+    .secondRow {
+      flex-direction: column;
+      text-align: start;
+      align-items: start;
+      gap: 25px;
+    }
+
+    .firstRow {
+      padding: 30px 0;
+    }
+
+    .footerColumnLink {
+      gap: 12px;
+    }
+  }
+
+  .footerColumns {
+    margin: 0;
+    gap: 8px;
+    flex-direction: column;
+  }
+
+  .footerPayments {
+    .footerPaymentsCards {
+      flex-wrap: wrap;
+    }
+  }
+
+  .footerSecurity {
+    .footerSecurityCards {
+      flex-wrap: wrap;
+    }
+  }
+}

@@ -1,0 +1,17 @@
+.container {
+  width: 100%;
+  background: #615756;
+  border-radius: 30px;
+  color: #fff;
+  font-family: "Montserrat", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  line-height: 100%;
+  letter-spacing: 1px;
+  cursor: pointer;
+
+  @media (min-width: 1024px) {
+    font-size: 14px;
+  }
+}

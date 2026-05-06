@@ -1,0 +1,60 @@
+{
+  "header": {
+    "title": "Header",
+    "blocks": ["header-layout.desktop", "header-layout.mobile"]
+  },
+  "header.full": {
+    "title": "Header",
+    "blocks": ["header-layout.desktop", "header-layout.mobile"]
+  },
+  "header-layout.desktop": {
+    "title": "Header Desktop",
+    "children": ["flex-layout.row#logo-back-container"]
+  },
+  "header-layout.mobile": {
+    "title": "Header - Mobile",
+    "children": ["flex-layout.row#logo-back-container"]
+  },
+  "flex-layout.row#logo-back-container": {
+    "title": "Logo + Back",
+    "children": ["logo#logo-header", "flex-layout.row#back"],
+    "props": {
+      "fullWidth": true,
+      "blockClass": "header-row-content",
+      "colSizing": "auto"
+    }
+  },
+  "flex-layout.row#back": {
+    "title": "Logo + Back",
+    "children": ["image#back", "link#back"],
+    "props": {
+      "fullWidth": true,
+      "blockClass": "back",
+      "colSizing": "auto"
+    }
+  },
+  "logo#logo-header": {
+    "title": "Lbf Logo",
+    "props": {
+      "blockClass": ["e-header-logo"],
+      "href": "https://www.lbfjoias.com.br/",
+      "title": "Lbf",
+      "showLabel": false,
+      "url": "assets/lbf-logo.svg"
+    }
+  },
+  "link#back": {
+    "props": {
+      "label": "Home",
+      "href": "https://www.lbfjoias.com.br/",
+      "blockClass": "back"
+    }
+  },
+  "image#back": {
+    "props": {
+      "src": "assets/arrow-left.svg",
+      "alt": "Lbf Back",
+      "link": "https://www.lbfjoias.com.br/"
+    }
+  }
+}

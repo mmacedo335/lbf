@@ -1,0 +1,20 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap");
+
+.flexRow--header-row-content {
+  border-bottom: 1px solid #c1b1a2;
+  margin-bottom: 20px;
+}
+
+.flexRowContent--header-row-content {
+  max-width: 1306px;
+  margin: 0 auto;
+  flex-direction: row;
+  display: flex;
+  padding: 20px;
+  align-items: center;
+}
+
+.flexRowContent--back {
+  display: flex;
+  align-items: center;
+}

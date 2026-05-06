@@ -1,0 +1,115 @@
+.faq {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 10px;
+
+  @media (min-width: 1024px) {
+    max-width: 1200px;
+    padding: 0;
+  }
+
+  @media (min-width: 1400px) {
+    max-width: 1306px;
+  }
+
+  [data-faq-title] {
+    color: #615756;
+    text-align: center;
+    font-family: "Alta";
+    font-weight: 400;
+    line-height: 100%;
+    font-size: 24px;
+    letter-spacing: 2.5px;
+    display: block;
+    margin: 28px 0 22px;
+
+    @media (min-width: 1400px) {
+      font-size: 32px;
+      margin: 0 0 40px;
+    }
+  }
+
+  [data-faq-item] {
+    border: 1px solid#c1b1a28c;
+    border-radius: 8px;
+    padding: 10px 20px;
+    background-color: white;
+
+    @media (min-width: 1024px) {
+      padding: 15px 20px 15px 30px;
+      border: 1px solid#C1B1A2;
+    }
+  }
+
+  [data-faq-list] {
+    gap: 12px;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 50px;
+
+    [data-faq-question] {
+      color: #615756;
+      text-align: start;
+      font-family: "Montserrat", sans-serif;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 100%;
+
+      @media (min-width: 1024px) {
+        font-size: 20px;
+      }
+    }
+  }
+
+  [data-faq-answer] {
+    padding: 0;
+    font-family: "Montserrat";
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: 1px;
+    color: #615756;
+
+    p,
+    div,
+    ul,
+    li,
+    strong,
+    span,
+    a {
+      color: white;
+      padding: 0;
+      font-family: "Montserrat";
+      font-size: 14px;
+      line-height: 18px;
+      letter-spacing: 1px;
+      color: #615756;
+      text-decoration: none;
+    }
+  }
+
+  .isOpen {
+    background-color: #c1b1a2;
+
+    [aria-expanded="true"] {
+      border-bottom: 1px solid white;
+      padding-bottom: 16px;
+    }
+
+    [data-faq-question] {
+      color: white;
+    }
+
+    [data-faq-answer] {
+      padding: 20px 0 0;
+      p,
+      div,
+      ul,
+      li,
+      strong,
+      span {
+        color: white;
+      }
+    }
+  }
+}

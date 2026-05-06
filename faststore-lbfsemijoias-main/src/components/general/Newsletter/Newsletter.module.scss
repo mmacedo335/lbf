@@ -1,0 +1,210 @@
+.newsletter {
+  .newsletterInfosContainer {
+    width: 100%;
+    max-width: 1306px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    justify-content: space-between;
+    padding: 35px 20px;
+    flex-direction: column;
+
+    @media (min-width: 1024px) {
+      flex-direction: row;
+      padding: 35px 0;
+      max-width: 1200px;
+    }
+
+    @media (min-width: 1400px) {
+      max-width: 1306px;
+    }
+
+    .newsletterInfosContainerContent {
+      display: flex;
+
+      flex-direction: column;
+      width: 100%;
+      min-width: 100%;
+      align-items: center;
+
+      @media (min-width: 1024px) {
+        width: 404px;
+        min-width: 404px;
+        align-items: start;
+      }
+
+      .newsletterTitle {
+        color: #615756;
+        text-align: center;
+        font-family: "Alta";
+        font-weight: 400;
+        line-height: 100%;
+        font-size: 18px;
+        letter-spacing: 2.5px;
+        margin-bottom: 9px;
+        display: flex;
+        align-items: center;
+
+        @media (min-width: 1024px) {
+          font-weight: 400;
+          line-height: 37px;
+          font-size: 32px;
+        }
+
+        img {
+          width: 15px;
+          height: 11.25px;
+          margin-right: 13px;
+
+          @media (min-width: 1024px) {
+            margin-right: 15px;
+            width: 26px;
+            height: 19.5px;
+          }
+        }
+      }
+
+      .newsletterDescription {
+        color: #615756;
+        font-family: "Montserrat", sans-serif;
+        font-size: 12px;
+        text-transform: uppercase;
+        font-weight: 500;
+        line-height: 16px;
+        letter-spacing: 2.5px;
+        text-align: center;
+        max-width: 210px;
+
+        @media (min-width: 1024px) {
+          text-align: left;
+          max-width: 100%;
+        }
+      }
+    }
+
+    .newsletterInputGroup {
+      position: relative;
+      margin: 0;
+      width: 100%;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-direction: column;
+
+      @media (min-width: 1024px) {
+        flex-direction: row;
+        gap: 12px;
+      }
+
+      [data-fs-newsletter-email],
+      [data-fs-newsletter-name] {
+        background: #ffffff;
+        color: #857874;
+        border: inherit;
+        letter-spacing: 1.5px;
+        padding: 13px 24px 13px 24px;
+        font-family: "Montserrat", sans-serif;
+        height: 40px;
+        width: 100%;
+        outline: 0;
+        width: 100%;
+        border-radius: 26px;
+        font-size: 14px;
+        font-weight: 500;
+
+        @media (min-width: 1024px) {
+          height: 44px;
+        }
+
+        &::placeholder {
+          color: #857874;
+        }
+      }
+
+      [data-fs-newsletter-send] {
+        background: #615756;
+        height: 40px;
+        width: 170px;
+        min-width: 170px;
+        color: #ffffff;
+        text-align: center;
+        font-family: "Montserrat", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 14px;
+        text-transform: uppercase;
+        margin-left: 0;
+        cursor: pointer;
+        transition: all 0.2s ease-in-out;
+        border-radius: 22px;
+        margin-top: 10px;
+        letter-spacing: 1px;
+
+        @media (min-width: 1024px) {
+          width: 150px;
+          min-width: 150px;
+          height: 44px;
+          margin-top: 0px;
+          margin-left: 28px;
+        }
+
+        &:hover {
+          filter: brightness(0.9);
+        }
+      }
+    }
+
+    .newsletterSuccessContainer {
+      width: fit-content;
+      margin: 0 auto;
+    }
+
+    .newsletterSuccess {
+      color: rgb(97, 87, 86);
+      font-size: 16px;
+      text-transform: uppercase;
+      font-weight: 500;
+      line-height: 16px;
+      letter-spacing: 2.5px;
+      text-align: center;
+
+      @media (min-width: 1024px) {
+        text-align: left;
+      }
+    }
+
+    .newsletterError {
+      font-family: "Montserrat", sans-serif;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 19px;
+      color: white;
+      text-align: center;
+      position: absolute;
+      left: 0;
+      width: 100%;
+      bottom: -28px;
+
+      @media (min-width: 1024px) {
+        bottom: -33px;
+        width: auto;
+      }
+    }
+
+    [data-fs-newsletter-desktop] {
+      padding: 84px 0;
+      background-position: bottom !important;
+    }
+
+    [data-fs-newsletter-mobile] {
+      padding: 72px 20px;
+
+      .newsletterTitle {
+        font-size: 24px;
+        font-weight: 300;
+      }
+    }
+  }
+}
