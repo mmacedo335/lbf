@@ -1,5 +1,5 @@
 import Image from "next/image";
-import React, { useState } from "react";
+import { useState } from "react";
 import styles from "./WhatsappButton.module.scss";
 import Close from "./assets/Close.svg";
 import Whats from "./assets/Whats.svg";
@@ -15,8 +15,8 @@ export default function WhatsappButton({
     setIsDropdownOpen(!isDropdownOpen);
   };
 
-  const handleWhatsappClick = (phone: string) => {
-    window.open(`https://api.whatsapp.com/send?phone=${phone}`, "_blank");
+  const handleWhatsappClick = () => {
+    window.open(`https://api.whatsapp.com/send?phone=5511956524483`, "_blank");
     setIsDropdownOpen(false);
   };
 
@@ -34,9 +34,9 @@ export default function WhatsappButton({
         <div className={styles.dropdown}>
           <div
             className={styles.dropdownItem}
-            onClick={() => handleWhatsappClick("5511956524483")}
+            onClick={() => handleWhatsappClick()}
           >
-            <Image
+            <img
               width={16}
               height={16}
               src="https://lbfsemijoias.vtexassets.com/arquivos/icone_wpp_home_es.png"
@@ -47,9 +47,9 @@ export default function WhatsappButton({
 
           <div
             className={styles.dropdownItem}
-            onClick={() => handleWhatsappClick("5511916392034")}
+            onClick={() => handleWhatsappClick()}
           >
-            <Image
+            <img
               width={16}
               height={16}
               src="https://lbfsemijoias.vtexassets.com/arquivos/icone_wpp_home.png"

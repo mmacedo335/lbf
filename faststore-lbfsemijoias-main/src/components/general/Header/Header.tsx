@@ -1,39 +1,39 @@
-import React, { useState, useRef, useEffect } from "react";
-import { useSession } from "src/sdk/session";
-import { useCart } from "src/sdk/cart";
 import { useUI } from "@faststore/ui";
 import Image from "next/image";
 import Link from "next/link";
+import React, { useEffect, useRef, useState } from "react";
+import { useCart } from "src/sdk/cart";
+import { useSession } from "src/sdk/session";
 import usePageTracking from "../../hooks/usePageTracking";
 
+import { headerNavItems } from "./headerMock";
 import SearchInput from "./search/SearchInput/index";
 import Submenu from "./SubMenu/index";
-import { headerNavItems } from "./headerMock";
 
 import Logo from "./assets/Logo.svg";
-import User from "./assets/User.svg";
-import Minicart from "./assets/Minicart.svg";
 import Menu from "./assets/Menu.svg";
+import Minicart from "./assets/Minicart.svg";
+import User from "./assets/User.svg";
 
-import styles from "./Header.module.scss";
 import IsMobile from "../../hooks/IsMobile";
+import styles from "./Header.module.scss";
 
 import type { HeaderSectionProps } from "./types";
 
-import { headerNavItems as fallbackNav } from "./headerMock";
-import Benefits from "./Benefits";
-import WhatsappButton from "../../ui/WhatsappButton";
-import ScrollToTop from "../../ui/ScrollToTop";
-import MobileMenuModal from "./MobileMenuModal/MobileMenuModal";
-import LoginModal from "../../ui/LoginModal";
-import CartSidebar from "../CartSidebar";
 import {
-  useHeaderLoginHandler,
   closeLoginModal,
   getModalState,
+  useHeaderLoginHandler,
 } from "../../../hooks/useGlobalLoginHandler";
-import MetaTagCleanup from "../../SEO/PageNoindexNofollow";
 import DynamicCanonical from "../../SEO/DynamicCanonical";
+import MetaTagCleanup from "../../SEO/PageNoindexNofollow";
+import LoginModal from "../../ui/LoginModal";
+import ScrollToTop from "../../ui/ScrollToTop";
+import WhatsappButton from "../../ui/WhatsappButton";
+import CartSidebar from "../CartSidebar";
+import Benefits from "./Benefits";
+import { headerNavItems as fallbackNav } from "./headerMock";
+import MobileMenuModal from "./MobileMenuModal/MobileMenuModal";
 
 export interface LinkHeader {
   text: string;
@@ -47,7 +47,7 @@ export default function Header({ nav = fallbackNav }: HeaderSectionProps) {
   const { openCart } = useUI();
   const [activeSubmenu, setActiveSubmenu] = useState<string | null>(null);
   const [isUserDropdownOpen, setIsUserDropdownOpen] = useState(false);
-  console.log(nav,'nav')
+  console.log(nav, "nav");
   usePageTracking();
   const [submenuPosition, setSubmenuPosition] = useState({ top: 0, left: 0 });
   const { handleLoginClick } = useHeaderLoginHandler();
@@ -59,20 +59,116 @@ export default function Header({ nav = fallbackNav }: HeaderSectionProps) {
   };
   const cartItemsCount = cartData?.items?.length || 0;
 
+  // Normalize and sanitize incoming `nav` data to remove bad whitespace/entries
+  const normalizedNav = (nav || []).map((n) => ({
+    ...n,
+    label: (n.label || "").trim(),
+    link: (n.link || (n as any).href || "").trim(),
+    submenu: n.submenu?.map((s) => ({
+      ...s,
+      label: (s.label || "").trim(),
+      href: (s.href || "").trim(),
+    })),
+  }));
+
+  // Remove any accidentally injected 'STEELSHIP' entries (case-insensitive)
+  const sanitizedNav = normalizedNav.filter((n) => {
+    const label = (n.label || "").trim().toLowerCase();
+    const link = (n.link || "").trim().toLowerCase();
+    if (
+      label === "steelship" ||
+      link === "/steelship" ||
+      link === "/steelship "
+    ) {
+      console.warn("Removed suspicious nav item:", n);
+      return false;
+    }
+    return true;
+  });
+
+  // Debug: detect STEELSHIP in incoming nav and print stack to help trace origin
+  useEffect(() => {
+    const found = (nav || []).find(
+      (n) =>
+        (n.label || "").trim().toLowerCase() === "steelship" ||
+        (n.link || (n as any).href || "")
+          .trim()
+          .toLowerCase()
+          .startsWith("/steelship"),
+    );
+    if (found) {
+      console.log("Found STEELSHIP in nav (original):", found);
+      // Print a stack trace to help identify origin (where effect ran)
+      console.log(new Error("STEELSHIP origin trace").stack);
+    }
+  }, [nav]);
+
+  // Log initial values
+  useEffect(() => {
+    console.log(
+      "Header mounted. isMobile=",
+      isMobile,
+      "cartItemsCount=",
+      cartItemsCount,
+    );
+  }, []);
+
   const [isSearchActive, setIsSearchActive] = useState(false);
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const handleMouseEnter = (label: string, element: HTMLDivElement) => {
+    console.log("mouse enter on nav item", label);
     if (headerNavItems.find((item) => item.label === label)?.submenu) {
       const rect = element.getBoundingClientRect();
+      console.log("submenu rect for", label, rect);
       setSubmenuPosition({ top: rect.bottom, left: rect.left });
       setActiveSubmenu(label);
     }
   };
   const handleMouseLeave = () => setActiveSubmenu(null);
 
+  const handleMouseLeaveWithLog = () => {
+    console.log("mouse leave nav");
+    handleMouseLeave();
+  };
+
+  const handleOpenMobileMenu = () => {
+    console.log("open mobile menu");
+    setIsMobileMenuOpen(true);
+  };
+
+  const handleLogoClick = () => {
+    console.log("logo clicked");
+  };
+
+  const handleSearchFocusChange = (value: boolean) => {
+    console.log("search focus changed:", value);
+    setIsSearchActive(value);
+  };
+
+  const handleLoginClickWithLog = () => {
+    console.log("login clicked");
+    handleLoginClick && handleLoginClick();
+  };
+
+  const handleOpenCart = () => {
+    console.log("open cart clicked");
+    openCart && openCart();
+  };
+
+  const handleNavItemClick =
+    (label: string, link?: string) => (e: React.MouseEvent) => {
+      console.log("nav item clicked", label, link);
+      // allow default navigation; if needed, preventDefault here
+    };
+
   const closeSearch = () => setIsSearchActive(false);
+
+  const closeSearchWithLog = () => {
+    console.log("search closed");
+    closeSearch();
+  };
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -91,8 +187,13 @@ export default function Header({ nav = fallbackNav }: HeaderSectionProps) {
   }, [isUserDropdownOpen]);
 
   useEffect(() => {
+    console.log("isUserDropdownOpen changed:", isUserDropdownOpen);
+  }, [isUserDropdownOpen]);
+
+  useEffect(() => {
     const handleModalStateChange = () => {
       const state = getModalState();
+      console.log("modalStateChanged event:", state);
       setIsLoginModalOpen(state.isLoginModalOpen);
     };
 
@@ -103,15 +204,23 @@ export default function Header({ nav = fallbackNav }: HeaderSectionProps) {
   }, []);
 
   useEffect(() => {
-    const links = document.querySelectorAll('.Header_navItem__n3C33 > a');
+    const links = document.querySelectorAll(".Header_navItem__n3C33 > a");
 
     links.forEach((link) => {
-      if (link.textContent?.trim() === 'SUPER SALE') {
-        (link as HTMLElement).style.color = '#ff4343'
+      if (link.textContent?.trim() === "SUPER SALE") {
+        (link as HTMLElement).style.color = "#ff4343";
+        console.log("SUPER SALE link styled");
       }
-    })
-
+    });
   }, []);
+
+  useEffect(() => {
+    console.log("nav prop changed", nav);
+  }, [nav]);
+
+  useEffect(() => {
+    console.log("cart items count:", cartItemsCount);
+  }, [cartItemsCount]);
 
   return (
     <>
@@ -130,14 +239,14 @@ export default function Header({ nav = fallbackNav }: HeaderSectionProps) {
           {isMobile && (
             <button
               className={styles.menuMobile}
-              onClick={() => setIsMobileMenuOpen(true)}
+              onClick={handleOpenMobileMenu}
               aria-label="Toggle Menu"
               aria-haspopup="dialog"
             >
               <Image {...Menu} alt="LBF Menu" />
             </button>
           )}
-          <Link href="/" className={styles.logoLink}>
+          <Link href="/" className={styles.logoLink} onClick={handleLogoClick}>
             <Image {...Logo} alt="LBF Logo" />
           </Link>
 
@@ -147,15 +256,18 @@ export default function Header({ nav = fallbackNav }: HeaderSectionProps) {
                 <SearchInput
                   placeholder="O que você procura?"
                   isOpen={isSearchActive}
-                  onFocusChange={setIsSearchActive}
-                  onRequestClose={closeSearch}
+                  onFocusChange={handleSearchFocusChange}
+                  onRequestClose={closeSearchWithLog}
                 />
               </div>
 
               {person ? (
                 <div className={styles.userDropdown}>
                   <button
-                    onClick={() => (window.location.href = "/api/io/account")}
+                    onClick={() => {
+                      console.log("user menu button clicked (logged)");
+                      window.location.href = "/api/io/account";
+                    }}
                     className={styles.userBtn}
                     aria-label="Menu do usuário"
                   >
@@ -208,7 +320,7 @@ export default function Header({ nav = fallbackNav }: HeaderSectionProps) {
                 </div>
               ) : (
                 <button
-                  onClick={handleLoginClick}
+                  onClick={handleLoginClickWithLog}
                   className={styles.iconBtn}
                   aria-label="Fazer login"
                 >
@@ -220,7 +332,7 @@ export default function Header({ nav = fallbackNav }: HeaderSectionProps) {
                 type="button"
                 className={styles.minicartBtn}
                 aria-label="Carrinho"
-                onClick={openCart}
+                onClick={handleOpenCart}
               >
                 <Image {...Minicart} alt="Icon Minicart" />
                 <div className={styles.cartBadge}>{cartItemsCount}</div>
@@ -243,6 +355,13 @@ export default function Header({ nav = fallbackNav }: HeaderSectionProps) {
         <nav className={styles.nav}>
           <div className={styles.navInner}>
             {nav?.map(({ label, bold, submenu, link }) => {
+              console.log(
+                "Rendering nav item",
+                label,
+                link,
+                "hasSubmenu=",
+                !!submenu,
+              );
               return (
                 <div
                   key={label}
@@ -251,17 +370,19 @@ export default function Header({ nav = fallbackNav }: HeaderSectionProps) {
                     bold ? styles.navItemBold : ""
                   } ${activeSubmenu === label ? styles.navItemActive : ""}`}
                   onMouseEnter={(e) => handleMouseEnter(label, e.currentTarget)}
-                  onMouseLeave={handleMouseLeave}
+                  onMouseLeave={handleMouseLeaveWithLog}
                 >
-                  <a href={link}>{label}</a>
-                  {submenu && ( 
+                  <a href={link} onClick={handleNavItemClick(label, link)}>
+                    {label}
+                  </a>
+                  {submenu && (
                     <Submenu
                       items={submenu}
                       isVisible={activeSubmenu === label}
                       position={submenuPosition}
                       isRightAligned={
                         headerNavItems.findIndex(
-                          (item) => item.label === label
+                          (item) => item.label === label,
                         ) >= 8
                       }
                     />
@@ -271,7 +392,6 @@ export default function Header({ nav = fallbackNav }: HeaderSectionProps) {
             })}
           </div>
         </nav>
-
 
         {isSearchActive && (
           <div
